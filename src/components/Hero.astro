@@ -1,0 +1,123 @@
+---
+---
+
+<section id="hero" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: #ffffff;">
+
+  <!-- Animated Background Blobs -->
+  <div class="hero-bg">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+
+    <!-- Subtle grid pattern -->
+    <div style="
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    "></div>
+  </div>
+
+  <!-- Content -->
+  <div style="position: relative; z-index: 1; text-align: center; padding: 2rem; max-width: 1000px;">
+
+    <!-- Availability badge -->
+    <div id="hero-badge" class="gsap-reveal" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(0,102,204,0.2); border-radius: 100px; padding: 0.5rem 1.25rem; margin-bottom: 2.5rem; font-size: 0.85rem; color: #0066cc; font-weight: 600; box-shadow: 0 2px 12px rgba(0,102,204,0.08);">
+      <span style="width:8px; height:8px; background:#30d158; border-radius:50%; display:inline-block; animation: pulse-green 2s ease-in-out infinite;"></span>
+      Available for new opportunities
+    </div>
+
+    <!-- Main headline -->
+    <h1 id="hero-headline" class="display-hero gsap-reveal" style="margin-bottom: 1rem;">
+      Hi, I'm
+      <span class="gradient-blue" style="display: block;">Mohan Kumar.</span>
+    </h1>
+
+    <!-- Tagline -->
+    <p id="hero-tagline" class="gsap-reveal" style="font-size: clamp(1.25rem, 3vw, 1.75rem); color: #6e6e73; font-weight: 500; line-height: 1.5; margin-bottom: 3rem; letter-spacing: -0.01em;">
+      Cloud Platform Engineer &amp; Developer<br/>
+      <span style="font-size: 90%;">Building scalable infrastructure, automating everything.</span>
+    </p>
+
+    <!-- CTA Buttons -->
+    <div id="hero-ctas" class="gsap-reveal" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 5rem;">
+      <a href="#projects" class="btn-primary">
+        View my work
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a href="#contact" class="btn-secondary">
+        Get in touch
+      </a>
+    </div>
+
+    <!-- Tech stack pills -->
+    <div id="hero-pills" class="gsap-reveal" style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; opacity: 0.7;">
+      {['Azure', 'Kubernetes', 'Terraform', 'PowerShell', 'TypeScript', 'React', 'DevOps', 'CI/CD'].map(tech => (
+        <span style="background: rgba(255,255,255,0.8); backdrop-filter: blur(8px); border: 1px solid rgba(0,0,0,0.1); border-radius: 100px; padding: 0.4rem 1rem; font-size: 0.85rem; font-weight: 600; color: #1d1d1f;">
+          {tech}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator" style="position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: #6e6e73; font-size: 0.8rem; font-weight: 500;">
+    <span>Scroll</span>
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M7 10l5 5 5-5"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+  @keyframes pulse-green {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.4); }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance animations (staggered)
+    gsap.to('#hero-badge', {
+      opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.2
+    });
+    gsap.to('#hero-headline', {
+      opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', delay: 0.4
+    });
+    gsap.to('#hero-tagline', {
+      opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', delay: 0.6
+    });
+    gsap.to('#hero-ctas', {
+      opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: 0.8
+    });
+    gsap.to('#hero-pills', {
+      opacity: 0.7, y: 0, duration: 1, ease: 'power3.out', delay: 1.0
+    });
+
+    // Parallax on hero blobs
+    gsap.to('.hero-blob-1', {
+      y: -120,
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1.5,
+      }
+    });
+    gsap.to('.hero-blob-2', {
+      y: -80,
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 2,
+      }
+    });
+  });
+</script>

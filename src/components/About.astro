@@ -1,0 +1,142 @@
+---
+---
+
+<section id="about" style="background: #f5f5f7; padding: 10rem 2rem;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+
+    <!-- Section label -->
+    <div class="gsap-reveal" style="text-align: center; margin-bottom: 5rem;">
+      <span class="section-label section-label-blue">About Me</span>
+
+      <!-- Large pull quote centered -->
+      <blockquote class="display-xl" style="max-width: 900px; margin: 0 auto; font-style: italic; color: #1d1d1f;">
+        "I believe the best engineering is the kind that gets out of the way — fast, reliable, invisible."
+      </blockquote>
+    </div>
+
+    <!-- Two column: photo + text -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;">
+
+      <!-- Photo -->
+      <div class="gsap-reveal-left" style="position: relative;">
+        <div style="
+          width: 100%;
+          aspect-ratio: 4/5;
+          border-radius: 32px;
+          overflow: hidden;
+          box-shadow: 0 32px 80px rgba(0,0,0,0.12), 0 8px 24px rgba(0,0,0,0.08);
+          position: relative;
+        ">
+          <!-- AI-generated placeholder avatar -->
+          <div style="
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #c7d9ff 0%, #ddd6fe 40%, #bae6fd 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+          ">
+            <!-- Person silhouette -->
+            <svg viewBox="0 0 200 220" style="width: 75%; height: auto; opacity: 0.4;" fill="#1d1d1f">
+              <circle cx="100" cy="65" r="45"/>
+              <path d="M10 220 C10 160 40 140 100 140 C160 140 190 160 190 220"/>
+            </svg>
+          </div>
+
+          <!-- Subtle color overlay -->
+          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(88,86,214,0.08) 100%);"></div>
+        </div>
+
+        <!-- Floating badge: years of experience -->
+        <div style="
+          position: absolute;
+          bottom: -2rem;
+          right: -2rem;
+          background: white;
+          border-radius: 20px;
+          padding: 1.25rem 1.75rem;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+          border: 1px solid rgba(0,0,0,0.06);
+          text-align: center;
+        ">
+          <div style="font-size: 2.5rem; font-weight: 800; color: #0066cc; letter-spacing: -0.04em; line-height: 1;">8+</div>
+          <div style="font-size: 0.8rem; font-weight: 600; color: #6e6e73; margin-top: 0.25rem;">Years of Experience</div>
+        </div>
+      </div>
+
+      <!-- Text content -->
+      <div class="gsap-reveal-right">
+        <h2 class="display-lg" style="margin-bottom: 2rem;">
+          Cloud architect. <br/>
+          <span class="gradient-blue">Builder at heart.</span>
+        </h2>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.75; font-weight: 450;">
+            I'm a Cloud Platform Engineer with over 8 years of experience designing and automating enterprise-scale infrastructure on Microsoft Azure. I specialise in Kubernetes, Infrastructure as Code, and building reliable DevOps pipelines that teams can trust.
+          </p>
+          <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.75; font-weight: 450;">
+            Beyond infrastructure, I love building side projects that blend cloud power with modern web technology — exploring the edge where platform engineering meets elegant user experience.
+          </p>
+          <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.75; font-weight: 450;">
+            When I'm not automating, you'll find me exploring new tech, contributing to open-source, or making sense of cloud billing. (Still working on that last one.)
+          </p>
+        </div>
+
+        <!-- Stat pills row -->
+        <div style="display: flex; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap;">
+          {[
+            { num: '50+', label: 'Cloud Projects' },
+            { num: '10+', label: 'Teams Enabled' },
+            { num: '99.9%', label: 'Uptime Target' },
+          ].map(stat => (
+            <div style="flex: 1; min-width: 100px; background: white; border-radius: 16px; padding: 1.25rem; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 2px 12px rgba(0,0,0,0.04); text-align: center;">
+              <div style="font-size: 1.75rem; font-weight: 800; color: #1d1d1f; letter-spacing: -0.04em;">{stat.num}</div>
+              <div style="font-size: 0.8rem; font-weight: 600; color: #6e6e73; margin-top: 0.25rem;">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div style="margin-top: 2.5rem;">
+          <a href="#contact" class="btn-primary" style="display: inline-flex;">
+            Let's connect
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 768px) {
+    #about > div > div:last-child {
+      grid-template-columns: 1fr !important;
+      gap: 4rem !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    // About section reveals
+    gsap.utils.toArray('#about .gsap-reveal').forEach(el => {
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      });
+    });
+
+    gsap.to('#about .gsap-reveal-left', {
+      opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
+      scrollTrigger: { trigger: '#about .gsap-reveal-left', start: 'top 80%', once: true }
+    });
+
+    gsap.to('#about .gsap-reveal-right', {
+      opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
+      scrollTrigger: { trigger: '#about .gsap-reveal-right', start: 'top 80%', once: true }
+    });
+  });
+</script>

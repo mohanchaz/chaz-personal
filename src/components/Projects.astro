@@ -1,0 +1,224 @@
+---
+const projects = [
+  {
+    id: 'wealthtrack',
+    label: 'Personal Finance',
+    labelColor: '#30d158',
+    title: 'WealthTrack',
+    tagline: 'Know your true wealth at a glance.',
+    desc: 'A privacy-first personal finance dashboard for Indian investors. Tracks 20+ asset classes — stocks, MFs, EPF, crypto, gold, real estate — with live portfolio analytics. Built with React, TypeScript, Supabase, and deployed on Cloudflare Pages.',
+    tags: ['React', 'TypeScript', 'Supabase', 'Cloudflare'],
+    link: '#',
+    gradient: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%)',
+    accent: '#30d158',
+    iconBg: '#30d158',
+    icon: `<svg width="28" height="28" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z"/></svg>`,
+  },
+  {
+    id: 'aks-platform',
+    label: 'Open Source',
+    labelColor: '#0066cc',
+    title: 'AKS Platform Blueprints',
+    tagline: 'Enterprise Kubernetes made repeatable.',
+    desc: 'A collection of production-ready Terraform modules and Helm charts for bootstrapping AKS clusters with everything you need — RBAC, monitoring, ingress, GitOps, and network policies — baked in from day one.',
+    tags: ['Terraform', 'Kubernetes', 'Helm', 'GitHub Actions'],
+    link: '#',
+    gradient: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%)',
+    accent: '#0066cc',
+    iconBg: '#0066cc',
+    icon: `<svg width="28" height="28" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>`,
+  },
+  {
+    id: 'cloud-dashboard',
+    label: 'Internal Tool',
+    labelColor: '#5856d6',
+    title: 'Cloud Cost Intelligence',
+    tagline: 'FinOps visibility for platform teams.',
+    desc: 'An internal FinOps dashboard surfacing real-time Azure cost analytics, anomaly detection, and resource rightsizing recommendations. Integrates Azure Cost Management APIs with a clean React UI and automated weekly Slack digests.',
+    tags: ['React', 'Azure APIs', 'Python', 'Power BI'],
+    link: '#',
+    gradient: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #ddd6fe 100%)',
+    accent: '#5856d6',
+    iconBg: '#5856d6',
+    icon: `<svg width="28" height="28" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  },
+];
+---
+
+<section id="projects" style="background: #ffffff; padding: 10rem 2rem;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+
+    <!-- Section header -->
+    <div class="gsap-reveal" style="text-align: center; margin-bottom: 6rem;">
+      <span class="section-label section-label-teal">Projects</span>
+      <h2 class="display-xl">
+        Crafted<br/>
+        <span class="gradient-blue">with care.</span>
+      </h2>
+      <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.7; margin-top: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto; font-weight: 450;">
+        A selection of projects I've built — some for clients, some for the community, some just for fun.
+      </p>
+    </div>
+
+    <!-- Projects -->
+    <div style="display: flex; flex-direction: column; gap: 3rem;">
+      {projects.map((project, i) => (
+        <div
+          class={`project-card gsap-scale-in apple-card`}
+          id={`project-${project.id}`}
+          style={`overflow: visible; padding: 0;`}
+        >
+          <div style={`display: grid; grid-template-columns: ${i % 2 === 0 ? '1fr 1fr' : '1fr 1fr'}; min-height: 380px;`} class="project-inner">
+
+            <!-- Visual side -->
+            <div
+              style={`
+                background: ${project.gradient};
+                border-radius: ${i % 2 === 0 ? '24px 0 0 24px' : '0 24px 24px 0'};
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 4rem;
+                order: ${i % 2 === 0 ? 0 : 1};
+                position: relative;
+                overflow: hidden;
+              `}
+            >
+              <!-- Decorative circles -->
+              <div style={`position: absolute; width: 300px; height: 300px; border-radius: 50%; background: ${project.accent}08; top: -80px; right: -80px;`}></div>
+              <div style={`position: absolute; width: 200px; height: 200px; border-radius: 50%; background: ${project.accent}06; bottom: -60px; left: -60px;`}></div>
+
+              <!-- App icon style -->
+              <div style={`
+                position: relative;
+                width: 120px;
+                height: 120px;
+                border-radius: 28px;
+                background: ${project.accent};
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 20px 60px ${project.accent}40, 0 8px 24px ${project.accent}30;
+                color: white;
+              `} set:html={`<svg width="56" height="56" fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24">${
+                project.id === 'wealthtrack'
+                  ? '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2"/><path d="M12 6v6l4 2"/>'
+                  : project.id === 'aks-platform'
+                  ? '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>'
+                  : '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'
+              }</svg>`} />
+            </div>
+
+            <!-- Content side -->
+            <div style={`
+              padding: 3rem 3.5rem;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              order: ${i % 2 === 0 ? 1 : 0};
+            `}>
+              <div style={`
+                display: inline-block;
+                padding: 0.3rem 0.875rem;
+                border-radius: 100px;
+                background: ${project.accent}12;
+                color: ${project.accent};
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                margin-bottom: 1.25rem;
+                width: fit-content;
+              `}>
+                {project.label}
+              </div>
+
+              <h3 class="display-md" style="margin-bottom: 0.5rem; letter-spacing: -0.02em;">
+                {project.title}
+              </h3>
+              <p style={`font-size: 1.1rem; font-weight: 600; color: ${project.accent}; margin-bottom: 1.25rem;`}>
+                {project.tagline}
+              </p>
+              <p style="font-size: 0.95rem; color: #6e6e73; line-height: 1.75; margin-bottom: 2rem;">
+                {project.desc}
+              </p>
+
+              <!-- Tech tags -->
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;">
+                {project.tags.map(tag => (
+                  <span style="background: #f5f5f7; border-radius: 100px; padding: 0.3rem 0.875rem; font-size: 0.8rem; font-weight: 600; color: #1d1d1f; border: 1px solid rgba(0,0,0,0.08);">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href={project.link}
+                style={`
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                  color: ${project.accent};
+                  font-weight: 700;
+                  font-size: 0.95rem;
+                  text-decoration: none;
+                  transition: gap 0.2s ease;
+                `}
+                class="project-link"
+              >
+                View project
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .project-link:hover {
+    gap: 1rem !important;
+  }
+  @media (max-width: 768px) {
+    .project-inner {
+      grid-template-columns: 1fr !important;
+    }
+    .project-inner > div:first-child {
+      border-radius: 24px 24px 0 0 !important;
+      order: 0 !important;
+      min-height: 200px;
+    }
+    .project-inner > div:last-child {
+      border-radius: 0 0 24px 24px !important;
+      order: 1 !important;
+      padding: 2rem !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    gsap.to('#projects .gsap-reveal', {
+      opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: '#projects', start: 'top 80%', once: true }
+    });
+
+    gsap.utils.toArray('.project-card').forEach((card, i) => {
+      gsap.to(card, {
+        opacity: 1,
+        scale: 1,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%',
+          once: true
+        }
+      });
+    });
+  });
+</script>

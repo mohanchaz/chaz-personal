@@ -1,8 +1,0 @@
-.wrap { background: var(--dark); overflow: hidden; padding: 16px 0; white-space: nowrap; }
-.track { display: inline-flex; animation: run 28s linear infinite; }
-.item {
-  font-family: var(--serif); font-size: 20px; font-weight: 300; font-style: italic;
-  color: rgba(255,255,255,.45); padding: 0 36px;
-}
-.item::after { content: '·'; margin-left: 36px; color: rgba(255,255,255,.2); }
-@keyframes run { from{transform:translateX(0)} to{transform:translateX(-50%)} }

@@ -1,0 +1,147 @@
+---
+const skills = [
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
+    label: 'Azure',
+    color: '#0078d4',
+    bg: 'rgba(0,120,212,0.08)',
+    title: 'Microsoft Azure',
+    desc: 'Expert-level architecture of AKS, App Services, Azure Functions, Storage, Networking, and enterprise landing zones.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>`,
+    label: 'Kubernetes',
+    color: '#326ce5',
+    bg: 'rgba(50,108,229,0.08)',
+    title: 'Kubernetes (AKS)',
+    desc: 'Production-grade Kubernetes cluster design, RBAC, GitOps with Flux/ArgoCD, horizontal scaling, and service mesh.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    label: 'Terraform',
+    color: '#7b42bc',
+    bg: 'rgba(123,66,188,0.08)',
+    title: 'Terraform / IaC',
+    desc: 'Infrastructure as Code with Terraform modules, remote state, Terragrunt orchestration, and policy-as-code.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+    label: 'PowerShell',
+    color: '#012456',
+    bg: 'rgba(1,36,86,0.08)',
+    title: 'PowerShell & Automation',
+    desc: 'Enterprise automation, DSC configurations, Azure automation runbooks, and cross-platform scripting.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4"/></svg>`,
+    label: 'CI/CD',
+    color: '#2188ff',
+    bg: 'rgba(33,136,255,0.08)',
+    title: 'DevOps & CI/CD',
+    desc: 'Azure DevOps pipelines, GitHub Actions, blue-green deployments, canary releases, and shift-left security.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
+    label: 'TypeScript',
+    color: '#3178c6',
+    bg: 'rgba(49,120,198,0.08)',
+    title: 'TypeScript & Node.js',
+    desc: 'Full-stack TypeScript development, REST APIs, GraphQL, serverless functions, and cloud-native applications.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+    label: 'React',
+    color: '#61dafb',
+    bg: 'rgba(97,218,251,0.1)',
+    title: 'React & Modern UI',
+    desc: 'Building high-performance web interfaces with React, Next.js, Astro, and modern component architectures.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>`,
+    label: 'Leadership',
+    color: '#ff9f00',
+    bg: 'rgba(255,159,0,0.08)',
+    title: 'Platform Leadership',
+    desc: 'Technical leadership, architecture reviews, mentoring engineers, and driving cloud governance & FinOps culture.'
+  },
+];
+---
+
+<section id="skills" style="background: #ffffff; padding: 10rem 2rem;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+
+    <!-- Section header -->
+    <div class="gsap-reveal" style="max-width: 700px; margin-bottom: 5rem;">
+      <span class="section-label section-label-blue">Expertise</span>
+      <h2 class="display-xl">
+        What I<br/>
+        <span class="gradient-blue">do best.</span>
+      </h2>
+      <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.7; margin-top: 1.5rem; font-weight: 450;">
+        A decade of hands-on experience across the full cloud platform stack — from bare-metal automation to polished user experiences.
+      </p>
+    </div>
+
+    <!-- Skills grid -->
+    <div id="skills-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+      {skills.map((skill, i) => (
+        <div
+          class="skill-card gsap-scale-in"
+          data-index={i}
+          style={`border-top: 3px solid ${skill.color};`}
+        >
+          <!-- Icon -->
+          <div style={`width: 52px; height: 52px; border-radius: 14px; background: ${skill.bg}; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: ${skill.color};`} set:html={skill.icon} />
+
+          <!-- Label pill -->
+          <div style={`display: inline-block; background: ${skill.bg}; color: ${skill.color}; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 100px; padding: 0.25rem 0.75rem; margin-bottom: 0.75rem;`}>
+            {skill.label}
+          </div>
+
+          <h3 style="font-size: 1.05rem; font-weight: 700; color: #1d1d1f; margin-bottom: 0.75rem; letter-spacing: -0.01em;">
+            {skill.title}
+          </h3>
+          <p style="font-size: 0.88rem; color: #6e6e73; line-height: 1.65;">
+            {skill.desc}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (max-width: 1024px) {
+    #skills-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  }
+  @media (max-width: 768px) {
+    #skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  @media (max-width: 480px) {
+    #skills-grid { grid-template-columns: 1fr !important; }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Section header reveal
+    gsap.to('#skills .gsap-reveal', {
+      opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: '#skills', start: 'top 80%', once: true }
+    });
+
+    // Staggered skill cards pop-in
+    gsap.to('#skills-grid .gsap-scale-in', {
+      opacity: 1,
+      scale: 1,
+      duration: 0.7,
+      stagger: 0.08,
+      ease: 'back.out(1.2)',
+      scrollTrigger: {
+        trigger: '#skills-grid',
+        start: 'top 80%',
+        once: true
+      }
+    });
+  });
+</script>

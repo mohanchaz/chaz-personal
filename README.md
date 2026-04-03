@@ -1,42 +1,43 @@
-# Mohan — Personal Website
+# Astro Starter Kit: Minimal
 
-Built with **React 18 + TypeScript + Vite**. Deployable to **Cloudflare Pages** in minutes.
-
-## Stack
-- React 18 + TypeScript
-- Vite 6 (build tool)
-- CSS Modules (scoped styles, zero runtime)
-- Custom scroll-driven animation engine (no heavy libraries)
-
-## Local Development
-
-```bash
-npm install
-npm run dev
+```sh
+npm create astro@latest -- --template minimal
 ```
 
-## Deploy to Cloudflare Pages
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
-### Option A — Git (recommended)
-1. Push this repo to GitHub / GitLab
-2. Go to [Cloudflare Pages](https://pages.cloudflare.com)
-3. Connect your repo
-4. Set build settings:
-   - **Framework preset**: Vite
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-5. Click **Save and Deploy** ✅
+## 🚀 Project Structure
 
-### Option B — Direct upload (Wrangler CLI)
-```bash
-npm run build
-npx wrangler pages deploy dist --project-name mohan-site
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+├── src/
+│   └── pages/
+│       └── index.astro
+└── package.json
 ```
 
-## Personalise
-- **Your name / bio** → `src/components/Hero.tsx` and `src/components/About.tsx`
-- **Work panels** → `src/components/Work.tsx` (the `panels` array)
-- **Hobbies** → `src/components/Hobbies.tsx` (the `hobbies` array)
-- **Journey** → `src/components/Journey.tsx` (the `cards` array)
-- **Social links** → `src/components/Contact.tsx`
-- **Colours** → `src/index.css` (CSS variables in `:root`)
+Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+
+There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+
+Any static assets, like images, can be placed in the `public/` directory.
+
+## 🧞 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+
+## 👀 Want to learn more?
+
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).

@@ -1,0 +1,38 @@
+---
+const year = new Date().getFullYear();
+const links = [
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<footer style="background: #1d1d1f; padding: 3rem 2rem;">
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+
+    <!-- Logo -->
+    <a href="#hero" style="font-weight: 800; font-size: 1.1rem; color: white; text-decoration: none; letter-spacing: -0.02em;">
+      MK<span style="color: #0066cc;">.</span>
+    </a>
+
+    <!-- Nav links -->
+    <nav style="display: flex; gap: 2rem; flex-wrap: wrap;">
+      {links.map(link => (
+        <a href={link.href} style="color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s ease;" class="footer-link">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Copyright -->
+    <p style="color: rgba(255,255,255,0.35); font-size: 0.82rem;">
+      © {year} Mohan Kumar. Built with Astro & ❤️
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer-link:hover { color: rgba(255,255,255,0.9) !important; }
+</style>

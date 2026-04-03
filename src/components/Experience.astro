@@ -1,0 +1,173 @@
+---
+const experiences = [
+  {
+    company: 'Transport for London (TfL)',
+    role: 'Senior Cloud Platform Engineer',
+    period: '2022 — Present',
+    duration: '3 years',
+    tags: ['Azure', 'AKS', 'Terraform', 'DevOps'],
+    color: '#0066cc',
+    desc: 'Leading the design and delivery of enterprise cloud platform on Azure. Architecting AKS-based microservices platform serving millions of Londoners. Building self-service infrastructure tooling and governance frameworks using policy-as-code.',
+    highlights: ['Multi-region AKS platform', 'Zero-downtime deployments', 'Cloud cost optimisation (30% savings)']
+  },
+  {
+    company: 'NHS Digital',
+    role: 'Cloud & Automation Engineer',
+    period: '2020 — 2022',
+    duration: '2 years',
+    tags: ['Azure', 'PowerShell', 'ARM', 'BCDR'],
+    color: '#5856d6',
+    desc: 'Designed and delivered critical healthcare cloud infrastructure supporting national health services. Built resilient automation frameworks for resource provisioning, patching, and compliance reporting.',
+    highlights: ['Healthcare-grade compliance automation', 'BCDR orchestration', 'Enterprise RBAC design']
+  },
+  {
+    company: 'Accenture',
+    role: 'Cloud Solutions Consultant',
+    period: '2018 — 2020',
+    duration: '2 years',
+    tags: ['Azure', 'Kubernetes', 'CI/CD', 'Microservices'],
+    color: '#30d158',
+    desc: 'Delivered cloud transformation projects for FTSE 100 clients across financial services and retail. Led containerisation initiatives and DevOps toolchain implementation across multi-team engagements.',
+    highlights: ['12+ client cloud migrations', 'Container-first architecture', 'DevOps maturity uplift']
+  },
+  {
+    company: 'Infosys',
+    role: 'Infrastructure Engineer',
+    period: '2016 — 2018',
+    duration: '2 years',
+    tags: ['VMware', 'PowerShell', 'Windows', 'Monitoring'],
+    color: '#ff9f00',
+    desc: 'Started cloud journey as an infrastructure engineer, managing on-premise to hybrid cloud migrations, VMware environments, and building PowerShell automation frameworks.',
+    highlights: ['Hybrid cloud foundations', 'On-prem automation', 'ITIL process engineering']
+  },
+];
+---
+
+<section id="experience" style="background: #f5f5f7; padding: 10rem 2rem;">
+  <div style="max-width: 1000px; margin: 0 auto;">
+
+    <!-- Section header -->
+    <div class="gsap-reveal" style="margin-bottom: 5rem;">
+      <span class="section-label section-label-purple">Experience</span>
+      <h2 class="display-xl">
+        Where I've<br/>
+        <span class="gradient-blue">built things.</span>
+      </h2>
+    </div>
+
+    <!-- Timeline -->
+    <div style="position: relative;">
+
+      <!-- Vertical line -->
+      <div style="
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, #0066cc, #5856d6, #30d158, #ff9f00);
+        border-radius: 2px;
+        margin-left: 1px;
+      "></div>
+
+      <div style="display: flex; flex-direction: column; gap: 3rem; padding-left: 3rem;">
+        {experiences.map((exp, i) => (
+          <div class="experience-item gsap-reveal-left" data-index={i} style="position: relative;">
+
+            <!-- Timeline dot -->
+            <div style={`
+              position: absolute;
+              left: -3.5rem;
+              top: 1.5rem;
+              width: 16px;
+              height: 16px;
+              border-radius: 50%;
+              background: ${exp.color};
+              box-shadow: 0 0 0 4px white, 0 0 0 6px ${exp.color}40;
+              z-index: 1;
+            `}></div>
+
+            <!-- Card -->
+            <div class="apple-card" style="padding: 2.5rem;">
+              <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem;">
+
+                <!-- Left: company + role -->
+                <div>
+                  <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6e6e73; margin-bottom: 0.25rem;">
+                    {exp.company}
+                  </div>
+                  <h3 style="font-size: 1.4rem; font-weight: 700; color: #1d1d1f; letter-spacing: -0.02em;">
+                    {exp.role}
+                  </h3>
+                </div>
+
+                <!-- Right: period badge -->
+                <div style={`
+                  padding: 0.4rem 1.25rem;
+                  border-radius: 100px;
+                  background: ${exp.color}12;
+                  color: ${exp.color};
+                  font-size: 0.85rem;
+                  font-weight: 600;
+                  white-space: nowrap;
+                `}>
+                  {exp.period}
+                </div>
+              </div>
+
+              <!-- Tags -->
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+                {exp.tags.map(tag => (
+                  <span style="background: #f5f5f7; border: 1px solid rgba(0,0,0,0.08); border-radius: 100px; padding: 0.25rem 0.875rem; font-size: 0.8rem; font-weight: 600; color: #1d1d1f;">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <!-- Description -->
+              <p style="color: #6e6e73; line-height: 1.75; font-size: 0.95rem; margin-bottom: 1.5rem;">
+                {exp.desc}
+              </p>
+
+              <!-- Highlights -->
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                {exp.highlights.map(h => (
+                  <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.88rem; color: #1d1d1f; font-weight: 500;">
+                    <div style={`width: 6px; height: 6px; border-radius: 50%; background: ${exp.color}; flex-shrink: 0;`}></div>
+                    {h}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Section header
+    gsap.to('#experience .gsap-reveal', {
+      opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: '#experience', start: 'top 80%', once: true }
+    });
+
+    // Experience items stagger from left
+    gsap.utils.toArray('.experience-item').forEach((item, i) => {
+      gsap.to(item, {
+        opacity: 1,
+        x: 0,
+        duration: 1,
+        delay: i * 0.15,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: item,
+          start: 'top 85%',
+          once: true
+        }
+      });
+    });
+  });
+</script>
