@@ -1,0 +1,19 @@
+.wrap {
+  background: var(--text); padding: 18px 0;
+  overflow: hidden; white-space: nowrap;
+}
+.track {
+  display: inline-flex;
+  animation: scroll 24s linear infinite;
+}
+.item {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 300; font-style: italic;
+  color: rgba(255,255,255,0.5); padding: 0 40px;
+}
+.item b { color: rgba(255,255,255,0.9); font-style: normal; font-weight: 600; }
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}

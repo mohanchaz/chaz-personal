@@ -1,0 +1,78 @@
+.lock { height: 350vh; }
+
+.sticky {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(37,99,235,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.content {
+  text-align: center; position: relative; z-index: 2; padding: 0 24px;
+}
+
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase;
+  font-weight: 600; color: var(--accent);
+  background: var(--accent-l); padding: 6px 20px;
+  border-radius: 980px; border: 1px solid rgba(37,99,235,0.15);
+  margin-bottom: 32px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 11vw, 140px);
+  font-weight: 700; line-height: 0.92;
+  letter-spacing: -4px; color: var(--text);
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+.title em { font-style: italic; color: var(--accent); }
+
+.sub {
+  margin-top: 28px;
+  font-size: clamp(16px, 2vw, 21px);
+  color: var(--text2); font-weight: 300;
+  max-width: 540px; margin-inline: auto; line-height: 1.6;
+  will-change: transform, opacity;
+}
+
+.cta {
+  margin-top: 44px;
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  will-change: opacity;
+}
+
+.btn {
+  padding: 13px 30px; border-radius: 10px;
+  font-size: 15px; font-weight: 500;
+  font-family: var(--font-body);
+  border: none; cursor: pointer;
+  transition: all 0.25s; display: inline-block;
+}
+.btnDark { background: var(--text); color: #fff; }
+.btnDark:hover { background: #2a2a28; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
+.btnOutline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btnOutline:hover { background: var(--bg2); transform: translateY(-1px); }
+
+.scrollHint {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  will-change: opacity;
+}
+.scrollHint span {
+  font-size: 10px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--text3);
+}
+.line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, var(--text3), transparent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
