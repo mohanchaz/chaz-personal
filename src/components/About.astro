@@ -1,7 +1,7 @@
 ---
 ---
 
-<section id="about" style="background: #f5f5f7; padding: 10rem 2rem;">
+<section id="about" style="background: #fafaf9; padding: 10rem 2rem; overflow: hidden;">
   <div style="max-width: 1200px; margin: 0 auto;">
 
     <!-- Section label -->
@@ -10,7 +10,7 @@
 
       <!-- Large pull quote centered -->
       <blockquote class="display-xl" style="max-width: 900px; margin: 0 auto; font-style: italic; color: #1d1d1f;">
-        "I believe the best engineering is the kind that gets out of the way — fast, reliable, invisible."
+        "Azure, Kubernetes, Terraform — the stack I live in, the craft I love."
       </blockquote>
     </div>
 
@@ -59,7 +59,7 @@
           border: 1px solid rgba(0,0,0,0.06);
           text-align: center;
         ">
-          <div style="font-size: 2.5rem; font-weight: 800; color: #0066cc; letter-spacing: -0.04em; line-height: 1;">8+</div>
+          <div style="font-size: 2.5rem; font-weight: 800; color: #0d9488; letter-spacing: -0.04em; line-height: 1;">8+</div>
           <div style="font-size: 0.8rem; font-weight: 600; color: #6e6e73; margin-top: 0.25rem;">Years of Experience</div>
         </div>
       </div>
@@ -67,28 +67,27 @@
       <!-- Text content -->
       <div class="gsap-reveal-right">
         <h2 class="display-lg" style="margin-bottom: 2rem;">
-          Cloud architect. <br/>
+          Senior Cloud Engineer. <br/>
           <span class="gradient-blue">Builder at heart.</span>
         </h2>
 
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
           <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.75; font-weight: 450;">
-            I'm a Cloud Platform Engineer with over 8 years of experience designing and automating enterprise-scale infrastructure on Microsoft Azure. I specialise in Kubernetes, Infrastructure as Code, and building reliable DevOps pipelines that teams can trust.
+            I'm Mohankumar Ramamoorthy, a Senior Cloud Engineer currently at Transport for London (TfL), and 3× Microsoft Certified — including Azure DevOps Engineer Expert.
           </p>
           <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.75; font-weight: 450;">
-            Beyond infrastructure, I love building side projects that blend cloud power with modern web technology — exploring the edge where platform engineering meets elegant user experience.
+            My expertise spans Microsoft Azure and AWS, with deep hands-on experience in Kubernetes, Terraform, Azure DevOps, Docker, Helm, CI/CD, Prometheus, Grafana, Ansible, and New Relic. I've worked across TCS, KPMG, and TfL — from enterprise migrations to cloud-native platform engineering.
           </p>
           <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.75; font-weight: 450;">
-            When I'm not automating, you'll find me exploring new tech, contributing to open-source, or making sense of cloud billing. (Still working on that last one.)
+            Outside of work, I build personal projects that blend cloud infrastructure with modern web experiences. Based in London, originally from Chennai.
           </p>
         </div>
 
-        <!-- Stat pills row -->
         <div style="display: flex; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap;">
           {[
-            { num: '50+', label: 'Cloud Projects' },
-            { num: '10+', label: 'Teams Enabled' },
-            { num: '99.9%', label: 'Uptime Target' },
+            { num: '8+', label: 'Years in Cloud' },
+            { num: '3×', label: 'MS Certified' },
+            { num: 'TfL', label: 'Current Employer' },
           ].map(stat => (
             <div style="flex: 1; min-width: 100px; background: white; border-radius: 16px; padding: 1.25rem; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 2px 12px rgba(0,0,0,0.04); text-align: center;">
               <div style="font-size: 1.75rem; font-weight: 800; color: #1d1d1f; letter-spacing: -0.04em;">{stat.num}</div>
@@ -112,9 +111,37 @@
 
 <style>
   @media (max-width: 768px) {
-    #about > div > div:last-child {
+    /* Stack the two-column grid */
+    #about > div > div:last-of-type {
       grid-template-columns: 1fr !important;
-      gap: 4rem !important;
+      gap: 2.5rem !important;
+    }
+
+    /* Hide the photo card on mobile — text is sufficient */
+    #about .gsap-reveal-left { display: none !important; }
+
+    /* Tighten the pull quote on mobile */
+    #about blockquote {
+      font-size: clamp(1.4rem, 6vw, 2rem) !important;
+      text-align: center;
+    }
+
+    /* Stat pills — equal sizing on mobile */
+    #about .gsap-reveal-right > div:last-of-type {
+      gap: 0.75rem !important;
+    }
+
+    /* CTA button full-width on mobile */
+    #about a.btn-primary {
+      display: flex !important;
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #about blockquote {
+      font-size: clamp(1.2rem, 7vw, 1.6rem) !important;
     }
   }
 </style>

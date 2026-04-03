@@ -7,8 +7,8 @@ interface Props {
 }
 
 const {
-  title = "Mohan Kumar — Cloud Platform Engineer",
-  description = "Personal website of Mohan Kumar — Cloud Platform Engineer & Developer building scalable infrastructure and automation at scale."
+  title = "Mohankumar Ramamoorthy — Senior Cloud Engineer",
+  description = "Personal website of Mohankumar Ramamoorthy — Senior Cloud Engineer based in London. Azure, Kubernetes, Terraform, DevOps. Contact: me@chaztech.co.uk"
 } = Astro.props;
 ---
 
@@ -21,64 +21,20 @@ const {
     <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
 
-    <!-- Google Fonts: Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800;900&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
 
     <!-- GSAP -->
     <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   </head>
   <body>
-    <!-- Custom cursor (desktop only) -->
-    <div class="cursor-dot" id="cursor-dot" style="display:none;"></div>
-    <div class="cursor-ring" id="cursor-ring" style="display:none;"></div>
+
 
     <slot />
 
-    <script is:inline>
-      // Custom cursor
-      const dot = document.getElementById('cursor-dot');
-      const ring = document.getElementById('cursor-ring');
 
-      if (window.matchMedia('(pointer: fine)').matches) {
-        dot.style.display = 'block';
-        ring.style.display = 'block';
-
-        let mouseX = 0, mouseY = 0;
-        let ringX = 0, ringY = 0;
-
-        document.addEventListener('mousemove', (e) => {
-          mouseX = e.clientX;
-          mouseY = e.clientY;
-          dot.style.left = mouseX - 4 + 'px';
-          dot.style.top = mouseY - 4 + 'px';
-        });
-
-        function animateRing() {
-          ringX += (mouseX - ringX) * 0.12;
-          ringY += (mouseY - ringY) * 0.12;
-          ring.style.left = ringX - 18 + 'px';
-          ring.style.top = ringY - 18 + 'px';
-          requestAnimationFrame(animateRing);
-        }
-        animateRing();
-
-        document.querySelectorAll('a, button, .apple-card, .skill-card').forEach(el => {
-          el.addEventListener('mouseenter', () => {
-            dot.style.transform = 'scale(2)';
-            ring.style.transform = 'scale(1.6)';
-          });
-          el.addEventListener('mouseleave', () => {
-            dot.style.transform = 'scale(1)';
-            ring.style.transform = 'scale(1)';
-          });
-        });
-      }
-    </script>
   </body>
 </html>

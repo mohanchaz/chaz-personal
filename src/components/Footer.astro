@@ -14,7 +14,7 @@ const links = [
 
     <!-- Logo -->
     <a href="#hero" style="font-weight: 800; font-size: 1.1rem; color: white; text-decoration: none; letter-spacing: -0.02em;">
-      MK<span style="color: #0066cc;">.</span>
+      MR<span style="color: #005ce6;">.</span>
     </a>
 
     <!-- Nav links -->
@@ -28,11 +28,25 @@ const links = [
 
     <!-- Copyright -->
     <p style="color: rgba(255,255,255,0.35); font-size: 0.82rem;">
-      © {year} Mohan Kumar. Built with Astro & ❤️
+      © {year} Mohankumar Ramamoorthy. Built with Astro & ❤️
     </p>
   </div>
 </footer>
 
 <style>
+  .footer-link { transition: color 0.2s ease; }
   .footer-link:hover { color: rgba(255,255,255,0.9) !important; }
+
+  @media (max-width: 640px) {
+    footer > div {
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center;
+      gap: 1.25rem !important;
+    }
+    footer nav {
+      justify-content: center !important;
+      gap: 1.25rem !important;
+    }
+  }
 </style>

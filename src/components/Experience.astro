@@ -2,48 +2,65 @@
 const experiences = [
   {
     company: 'Transport for London (TfL)',
-    role: 'Senior Cloud Platform Engineer',
-    period: '2022 — Present',
-    duration: '3 years',
-    tags: ['Azure', 'AKS', 'Terraform', 'DevOps'],
-    color: '#0066cc',
-    desc: 'Leading the design and delivery of enterprise cloud platform on Azure. Architecting AKS-based microservices platform serving millions of Londoners. Building self-service infrastructure tooling and governance frameworks using policy-as-code.',
-    highlights: ['Multi-region AKS platform', 'Zero-downtime deployments', 'Cloud cost optimisation (30% savings)']
+    role: 'Senior Cloud Engineer',
+    period: 'Dec 2022 — Present',
+    duration: '3+ years',
+    tags: ['Azure', 'AKS', 'Terraform', 'Azure DevOps', 'IaaS', 'CI/CD'],
+    color: '#e32219',
+    desc: 'Leading cloud infrastructure design and delivery for one of the world\'s busiest transport networks. Architecting Azure-based IaaS/PaaS platforms, building DevOps pipelines, and driving automation across infrastructure engineering teams serving millions of Londoners daily.',
+    highlights: [
+      'Azure infrastructure architecture & governance',
+      'Kubernetes (AKS) platform management',
+      'Azure DevOps CI/CD pipeline automation',
+    ]
   },
   {
-    company: 'NHS Digital',
-    role: 'Cloud & Automation Engineer',
-    period: '2020 — 2022',
-    duration: '2 years',
-    tags: ['Azure', 'PowerShell', 'ARM', 'BCDR'],
-    color: '#5856d6',
-    desc: 'Designed and delivered critical healthcare cloud infrastructure supporting national health services. Built resilient automation frameworks for resource provisioning, patching, and compliance reporting.',
-    highlights: ['Healthcare-grade compliance automation', 'BCDR orchestration', 'Enterprise RBAC design']
+    company: 'KPMG Global Services (KGS)',
+    role: 'Consultant — Azure Cloud & DevOps Engineer',
+    period: 'Jan 2022 — Dec 2022',
+    duration: '1 year',
+    tags: ['Azure IaaS', 'CI/CD', 'Terraform', 'Docker', 'Jenkins'],
+    color: '#00338d',
+    desc: 'Delivered Azure cloud and DevOps consulting engagements for KPMG\'s global services division. Designed and implemented IaaS/PaaS solutions, automated infrastructure provisioning with Terraform, and built CI/CD pipelines with Jenkins and Azure DevOps.',
+    highlights: [
+      'Azure IaaS/PaaS solution design',
+      'CI/CD implementation with Jenkins & Azure DevOps',
+      'Infrastructure as Code with Terraform',
+    ]
   },
   {
-    company: 'Accenture',
-    role: 'Cloud Solutions Consultant',
-    period: '2018 — 2020',
-    duration: '2 years',
-    tags: ['Azure', 'Kubernetes', 'CI/CD', 'Microservices'],
-    color: '#30d158',
-    desc: 'Delivered cloud transformation projects for FTSE 100 clients across financial services and retail. Led containerisation initiatives and DevOps toolchain implementation across multi-team engagements.',
-    highlights: ['12+ client cloud migrations', 'Container-first architecture', 'DevOps maturity uplift']
+    company: 'Tata Consultancy Services',
+    role: 'System Engineer',
+    period: 'Jul 2019 — Jan 2022',
+    duration: '2.5 years',
+    tags: ['Azure', 'Kubernetes', 'Docker', 'Helm', 'Ansible'],
+    color: '#2c5fad',
+    desc: 'Azure Cloud and DevOps Engineer within TCS, working on enterprise cloud workloads for global clients. Managed Kubernetes clusters, container deployments with Docker and Helm, configuration management with Ansible, and Azure infrastructure provisioning.',
+    highlights: [
+      'Kubernetes, Docker & Helm container management',
+      'Azure VM, storage & networking automation',
+      'Monitoring with Prometheus, Grafana & New Relic',
+    ]
   },
   {
-    company: 'Infosys',
-    role: 'Infrastructure Engineer',
-    period: '2016 — 2018',
+    company: 'Tata Consultancy Services',
+    role: 'Assistant System Engineer',
+    period: 'Jul 2017 — Jun 2019',
     duration: '2 years',
-    tags: ['VMware', 'PowerShell', 'Windows', 'Monitoring'],
-    color: '#ff9f00',
-    desc: 'Started cloud journey as an infrastructure engineer, managing on-premise to hybrid cloud migrations, VMware environments, and building PowerShell automation frameworks.',
-    highlights: ['Hybrid cloud foundations', 'On-prem automation', 'ITIL process engineering']
+    tags: ['Azure', 'VMs', 'Virtualisation', 'Git', 'Scripting'],
+    color: '#2c5fad',
+    desc: 'Started career as an Azure Cloud Engineer — managing virtual machines, storage accounts, Azure networking (VNets), and Windows Virtual Desktop (WVD) environments. Built foundational skills in cloud infrastructure, scripting automation, and DevOps tooling.',
+    highlights: [
+      'Azure VM & VNet provisioning',
+      'Windows Virtual Desktop (WVD) management',
+      'Git version control & shell scripting',
+    ]
   },
 ];
 ---
 
-<section id="experience" style="background: #f5f5f7; padding: 10rem 2rem;">
+<section id="experience" style="background: #f4f3f0; padding: 10rem 2rem;">
+
   <div style="max-width: 1000px; margin: 0 auto;">
 
     <!-- Section header -->
@@ -53,6 +70,9 @@ const experiences = [
         Where I've<br/>
         <span class="gradient-blue">built things.</span>
       </h2>
+      <p style="font-size: 1.05rem; color: #6e6e73; line-height: 1.7; margin-top: 1.25rem; max-width: 560px; font-weight: 450;">
+        8+ years across public sector, global consulting and enterprise product delivery — from Chennai to London.
+      </p>
     </div>
 
     <!-- Timeline -->
@@ -65,7 +85,7 @@ const experiences = [
         top: 0;
         bottom: 0;
         width: 2px;
-        background: linear-gradient(to bottom, #0066cc, #5856d6, #30d158, #ff9f00);
+        background: linear-gradient(to bottom, #e32219, #00338d, #2c5fad, #94a3b8);
         border-radius: 2px;
         margin-left: 1px;
       "></div>
@@ -96,7 +116,7 @@ const experiences = [
                   <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6e6e73; margin-bottom: 0.25rem;">
                     {exp.company}
                   </div>
-                  <h3 style="font-size: 1.4rem; font-weight: 700; color: #1d1d1f; letter-spacing: -0.02em;">
+                  <h3 style="font-size: 1.35rem; font-weight: 700; color: #1d1d1f; letter-spacing: -0.02em;">
                     {exp.role}
                   </h3>
                 </div>
@@ -143,30 +163,88 @@ const experiences = [
         ))}
       </div>
     </div>
+
+    <!-- Certifications strip -->
+    <div class="gsap-reveal" style="margin-top: 5rem;">
+      <h3 style="font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6e6e73; margin-bottom: 1.5rem;">
+        Microsoft Certifications
+      </h3>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+        {[
+          { name: 'DevOps Engineer Expert', code: 'AZ-400', issued: 'Jul 2022', color: '#005ce6' },
+          { name: 'Azure Administrator Associate', code: 'AZ-104', issued: 'Feb 2020', color: '#7c3aed' },
+          { name: 'Azure Fundamentals', code: 'AZ-900', issued: 'Feb 2021', color: '#00c985' },
+        ].map(cert => (
+          <div style="background: white; border-radius: 16px; padding: 1.25rem; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 2px 12px rgba(0,0,0,0.04); display: flex; align-items: flex-start; gap: 0.875rem;">
+            <div style={`
+              width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+              background: linear-gradient(135deg, ${cert.color}20, ${cert.color}10);
+              border: 1px solid ${cert.color}25;
+              display: flex; align-items: center; justify-content: center;
+              font-size: 1.1rem;
+            `}>🏅</div>
+            <div>
+              <div style={`font-size: 0.68rem; font-weight: 800; color: ${cert.color}; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem;`}>{cert.code}</div>
+              <div style="font-size: 0.85rem; font-weight: 700; color: #1d1d1f; line-height: 1.3;">{cert.name}</div>
+              <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 0.2rem;">Issued {cert.issued}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 
+<style>
+  /* Certifications grid — collapse to 1 col on tablet */
+  @media (max-width: 860px) {
+    #experience > div > div:last-child > div:last-child {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    /* Single column for certs */
+    #experience > div > div:last-child > div:last-child {
+      grid-template-columns: 1fr !important;
+    }
+
+    /* Reduce timeline left indent on small screens */
+    #experience .experience-item {
+      padding-left: 2rem !important;
+    }
+
+    /* Shift timeline dots for smaller indent */
+    #experience .experience-item > div:first-child {
+      left: -2.5rem !important;
+    }
+
+    /* Experience card period badge wraps */
+    #experience .apple-card > div:first-child {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 0.5rem !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #experience > div > div:nth-child(2) {
+      padding-left: 1.5rem !important;
+    }
+  }
+</style>
+
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    // Section header
     gsap.to('#experience .gsap-reveal', {
       opacity: 1, y: 0, duration: 1, ease: 'power3.out',
       scrollTrigger: { trigger: '#experience', start: 'top 80%', once: true }
     });
 
-    // Experience items stagger from left
     gsap.utils.toArray('.experience-item').forEach((item, i) => {
       gsap.to(item, {
-        opacity: 1,
-        x: 0,
-        duration: 1,
-        delay: i * 0.15,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: item,
-          start: 'top 85%',
-          once: true
-        }
+        opacity: 1, x: 0, duration: 1, delay: i * 0.12, ease: 'power3.out',
+        scrollTrigger: { trigger: item, start: 'top 85%', once: true }
       });
     });
   });
