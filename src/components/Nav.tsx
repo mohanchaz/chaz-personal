@@ -1,22 +1,15 @@
-import { useScrollY } from '../hooks/useScroll'
 import styles from './Nav.module.css'
 
-const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Work', href: '#work' },
-  { label: 'Life', href: '#hobbies' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Contact', href: '#contact' },
-]
+interface Props { scrollY: number }
 
-export default function Nav() {
-  const scrollY = useScrollY()
-  const solid = scrollY > 60
+const links = ['About','Work','Life','Journey','Contact']
 
-  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+export default function Nav({ scrollY }: Props) {
+  const solid = scrollY > 80
+
+  const go = (e: React.MouseEvent, id: string) => {
     e.preventDefault()
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
@@ -24,9 +17,7 @@ export default function Nav() {
       <a href="#" className={styles.logo}>Mohan.</a>
       <ul className={styles.links}>
         {links.map(l => (
-          <li key={l.href}>
-            <a href={l.href} onClick={e => scrollTo(e, l.href)}>{l.label}</a>
-          </li>
+          <li key={l}><a href={`#${l.toLowerCase()}`} onClick={e => go(e, l)}>{l}</a></li>
         ))}
       </ul>
     </nav>

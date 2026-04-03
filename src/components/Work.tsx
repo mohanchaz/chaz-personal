@@ -1,107 +1,121 @@
-import { useRef } from 'react'
-import { useScrollY, useElementTop } from '../hooks/useScroll'
+import { useRef, useEffect } from 'react'
+import { pct, lerp } from '../hooks/useScroll'
 import styles from './Work.module.css'
 
+interface Props { scrollY: number }
+
 const panels = [
-  {
-    icon: '☁️',
-    bg: '#bfdbfe',
-    title: 'Cloud\nInfrastructure.',
-    body: 'Designing and managing scalable Azure environments that power enterprise workloads — from reservations to savings plans, keeping systems lean and resilient.',
-    stats: [{ num: '99.9%', label: 'Uptime target' }, { num: 'Azure', label: 'Primary cloud' }],
-  },
-  {
-    icon: '📊',
-    bg: '#d1fae5',
-    title: 'Cost\nOptimisation.',
-    body: 'Turning raw Azure CSV reservation data into clear GBP savings reports. Finding inefficiencies, quantifying impact, and making every pound count.',
-    stats: [{ num: '£££', label: 'Savings identified' }, { num: 'Data', label: 'Driven decisions' }],
-  },
-  {
-    icon: '💰',
-    bg: '#fef3c7',
-    title: 'WealthTrack\n/ INFolio.',
-    body: 'A React 18 + TypeScript + Supabase portfolio tracker for the Indian market — Zerodha stocks, mutual funds, crypto, fixed deposits, and more.',
-    stats: [{ num: 'INR', label: 'Denominated' }, { num: 'Full stack', label: 'React + Supabase' }],
-  },
-  {
-    icon: '🛠️',
-    bg: '#ede9fe',
-    title: 'Side\nProjects.',
-    body: 'From automated monthly email backups via Supabase Edge Functions to rebalancing dashboards and analytics — I build the tools I wish existed.',
-    stats: [{ num: '∞', label: 'Ideas in queue' }, { num: 'Always', label: 'Shipping' }],
-  },
+  { icon:'☁️', color:'#bfdbfe', title:'Cloud\nInfrastructure.', body:'Designing and managing scalable Azure environments that power enterprise workloads — from reservations to savings plans, keeping systems lean and resilient.', s1:'99.9%', l1:'Uptime target', s2:'Azure', l2:'Primary cloud' },
+  { icon:'📊', color:'#bbf7d0', title:'Cost\nOptimisation.',   body:'Turning raw Azure CSV reservation data into clear GBP savings reports. Finding inefficiencies, quantifying impact, making every pound count.',           s1:'£££',   l1:'Savings found',  s2:'Data', l2:'Driven decisions' },
+  { icon:'💰', color:'#fef08a', title:'WealthTrack\n/ INFolio.', body:'A React 18 + TypeScript + Supabase portfolio tracker for the Indian market — Zerodha stocks, mutual funds, crypto, FDs, and more.',                   s1:'INR',   l1:'Denominated',    s2:'Full stack', l2:'React + Supabase' },
+  { icon:'🛠️', color:'#ddd6fe', title:'Side\nProjects.',       body:'From Supabase Edge Function email backups to rebalancing dashboards and analytics charts — I build the tools I wish existed.',                             s1:'∞',     l1:'Ideas in queue', s2:'Always', l2:'Shipping' },
 ]
 
-export default function Work() {
-  const lockRef = useRef<HTMLDivElement>(null)
-  const scrollY = useScrollY()
-  const { top, height } = useElementTop(lockRef)
-  const vh = typeof window !== 'undefined' ? window.innerHeight : 800
+export default function Work({ scrollY }: Props) {
+  const spacerRef = useRef<HTMLDivElement>(null)
+  // refs for each panel's visual + text
+  const vizRefs  = useRef<(HTMLDivElement|null)[]>([])
+  const textRefs = useRef<(HTMLDivElement|null)[]>([])
+  const dotRefs  = useRef<(HTMLButtonElement|null)[]>([])
 
-  const p = Math.min(Math.max((scrollY - top) / (height - vh), 0), 1)
-  const idx = Math.min(Math.floor(p * panels.length), panels.length - 1)
+  useEffect(() => {
+    const spacer = spacerRef.current
+    if (!spacer) return
+    const top = spacer.offsetTop
+    const h   = spacer.offsetHeight
+    const vh  = window.innerHeight
+    const end = top + h - vh
+
+    // Current fractional panel index
+    const raw = pct(scrollY, top, end) * panels.length
+    const idx = Math.min(Math.floor(raw), panels.length - 1)
+    // How far into this panel: 0→1
+    const within = raw - idx
+
+    panels.forEach((_, i) => {
+      const viz  = vizRefs.current[i]
+      const text = textRefs.current[i]
+      const dot  = dotRefs.current[i]
+
+      // Each panel: fade in for first 30% of its slot, full for middle, fade out last 30%
+      let op = 0
+      let ty = 0
+      if (i === idx) {
+        // entering or fully visible
+        op = Math.min(within / 0.3, 1)
+        ty = lerp(20, 0, Math.min(within / 0.3, 1))
+        // if on last panel show full
+        if (i === panels.length - 1) { op = 1; ty = 0 }
+      } else if (i === idx - 1) {
+        // exiting
+        op = lerp(1, 0, Math.min(within / 0.3, 1))
+        ty = lerp(0, -20, Math.min(within / 0.3, 1))
+      } else if (i < idx) {
+        op = 0
+      } else {
+        op = 0
+      }
+
+      // First panel always visible before any scroll
+      if (scrollY < top + 10 && i === 0) { op = 1; ty = 0 }
+
+      if (viz)  { viz.style.opacity  = String(op); viz.style.transform  = `translateY(${ty}px)` }
+      if (text) { text.style.opacity = String(op); text.style.transform = `translateY(${ty}px)` }
+      if (dot)  { dot.dataset.active = String(i === idx) }
+    })
+  })
 
   const scrollToPanel = (i: number) => {
-    const target = top + (i / panels.length) * (height - vh) + 10
-    window.scrollTo({ top: target, behavior: 'smooth' })
+    const spacer = spacerRef.current
+    if (!spacer) return
+    const top = spacer.offsetTop
+    const h   = spacer.offsetHeight
+    const vh  = window.innerHeight
+    const end = top + h - vh
+    window.scrollTo({ top: top + (i / panels.length) * (end - top) + 8, behavior: 'smooth' })
   }
 
   return (
-    <div ref={lockRef} className={styles.lock} id="work">
+    <div ref={spacerRef} className={styles.spacer} id="work">
       <div className={styles.sticky}>
-        {/* Visual left */}
+
+        {/* Left visual area */}
         <div className={styles.visual}>
           {panels.map((p, i) => (
-            <div
-              key={i}
-              className={`${styles.frame} ${i === idx ? styles.active : ''}`}
-            >
-              <div className={styles.blob} style={{ background: p.bg }} />
+            <div key={i} ref={el => { vizRefs.current[i] = el }} className={styles.frame}
+              style={{ opacity: i === 0 ? 1 : 0 }}>
+              <div className={styles.blob} style={{ background: p.color }} />
               <div className={styles.emoji}>{p.icon}</div>
             </div>
           ))}
         </div>
 
-        {/* Text right */}
-        <div className={styles.textSide}>
-          <span className="sec-label" style={{ marginBottom: 0, position: 'absolute', top: 72, left: 68 }}>
-            What I do
-          </span>
-          {panels.map((panel, i) => (
-            <div
-              key={i}
-              className={`${styles.item} ${i === idx ? styles.itemActive : ''}`}
-            >
-              <h3 className={styles.title}>
-                {panel.title.split('\n').map((line, li) => (
-                  <span key={li}>{line}{li < panel.title.split('\n').length - 1 && <br />}</span>
-                ))}
+        {/* Right text area */}
+        <div className={styles.textArea}>
+          <div className={styles.sectionLabel}>What I do</div>
+          {panels.map((p, i) => (
+            <div key={i} ref={el => { textRefs.current[i] = el }} className={styles.panel}
+              style={{ opacity: i === 0 ? 1 : 0 }}>
+              <h3 className={styles.panelTitle}>
+                {p.title.split('\n').map((l,li) => <span key={li}>{l}{li===0&&<br/>}</span>)}
               </h3>
-              <p className={styles.body}>{panel.body}</p>
+              <p className={styles.panelBody}>{p.body}</p>
               <div className={styles.stats}>
-                {panel.stats.map(s => (
-                  <div key={s.label}>
-                    <div className={styles.statNum}>{s.num}</div>
-                    <div className={styles.statLabel}>{s.label}</div>
-                  </div>
-                ))}
+                <div><div className={styles.statNum}>{p.s1}</div><div className={styles.statLbl}>{p.l1}</div></div>
+                <div><div className={styles.statNum}>{p.s2}</div><div className={styles.statLbl}>{p.l2}</div></div>
               </div>
             </div>
           ))}
 
-          {/* Dots */}
           <div className={styles.dots}>
             {panels.map((_, i) => (
-              <button
-                key={i}
-                className={`${styles.dot} ${i === idx ? styles.dotActive : ''}`}
-                onClick={() => scrollToPanel(i)}
-                aria-label={`Panel ${i + 1}`}
-              />
+              <button key={i} ref={el => { dotRefs.current[i] = el }}
+                className={styles.dot} data-active={i===0}
+                onClick={() => scrollToPanel(i)} />
             ))}
           </div>
         </div>
+
       </div>
     </div>
   )
