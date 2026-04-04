@@ -5,8 +5,8 @@
   <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px;">
 
     <!-- Logo -->
-    <a href="#hero" id="nav-logo" style="font-weight: 700; font-size: 1.1rem; color: white; text-decoration: none; letter-spacing: -0.02em; font-family: 'Sora', sans-serif; transition: color 0.3s ease;">
-      MR<span style="color: #14b8a6;">.</span>
+    <a href="#hero" id="nav-logo" style="font-weight: 700; font-size: 1.1rem; color: #1d3d26; text-decoration: none; letter-spacing: -0.02em; font-family: 'Sora', sans-serif; transition: color 0.3s ease;">
+      MR<span style="color: #2a5535;">.</span>
     </a>
 
     <!-- Desktop Nav Links -->
@@ -23,7 +23,7 @@
     </ul>
 
     <!-- Mobile Menu Button -->
-    <button id="menu-btn" aria-label="Open menu" style="display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; color: white; transition: color 0.3s ease;">
+    <button id="menu-btn" aria-label="Open menu" style="display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; color: #1d3d26; transition: color 0.3s ease;">
       <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <line x1="3" y1="6" x2="21" y2="6"/>
         <line x1="3" y1="12" x2="21" y2="12"/>
@@ -34,38 +34,39 @@
   </div>
 
   <!-- Mobile Menu -->
-  <div id="mobile-menu" style="display: none; background: rgba(255,255,255,0.97); backdrop-filter: blur(20px); border-top: 1px solid rgba(0,0,0,0.08); padding: 2rem;">
+  <div id="mobile-menu" style="display: none; background: #dde5ea; backdrop-filter: blur(20px); border-top: 1px solid rgba(29,61,38,0.1); padding: 2rem;">
     <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
       <li><a href="#about" class="nav-link mobile-nav-link">About</a></li>
       <li><a href="#skills" class="nav-link mobile-nav-link">Skills</a></li>
       <li><a href="#experience" class="nav-link mobile-nav-link">Experience</a></li>
       <li><a href="#projects" class="nav-link mobile-nav-link">Projects</a></li>
-      <li><a href="#contact" class="mobile-nav-link" style="color: #0066cc; font-weight: 700;">Get in touch →</a></li>
+      <li><a href="#contact" class="mobile-nav-link" style="color: #1d3d26; font-weight: 700;">Get in touch →</a></li>
     </ul>
   </div>
 </nav>
 
 <style>
   .nav-link {
-    color: rgba(255,255,255,0.75);
+    color: #1d3d26;
     text-decoration: none;
     font-size: 0.92rem;
     font-weight: 500;
     letter-spacing: -0.01em;
-    transition: color 0.2s ease, opacity 0.2s ease;
+    transition: color 0.2s ease;
+    opacity: 0.7;
   }
-  .nav-link:hover { color: #5eead4; }
+  .nav-link:hover { color: #1d3d26; opacity: 1; }
   .mobile-nav-link {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #09090b;
+    color: #1d3d26;
     text-decoration: none;
     display: block;
     padding: 0.5rem 0;
     border-bottom: 1px solid rgba(0,0,0,0.06);
     transition: color 0.2s ease;
   }
-  .mobile-nav-link:hover { color: #0d9488; }
+  .mobile-nav-link:hover { color: #1d3d26; }
   #nav-logo { font-family: 'Sora', system-ui, sans-serif; }
   @media (max-width: 768px) {
     #nav-links { display: none !important; }

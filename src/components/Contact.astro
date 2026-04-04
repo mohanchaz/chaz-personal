@@ -23,10 +23,10 @@ const socials = [
 ];
 ---
 
-<section id="contact" style="background: #f4f3f0; padding: 10rem 2rem; position: relative; overflow: hidden;">
+<section id="contact" style="background: #f4f0e6; padding: 10rem 2rem; position: relative; overflow: hidden;">
   <!-- Decorative background blobs -->
-  <div style="position: absolute; top: -120px; left: -120px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(79,70,229,0.07) 0%, transparent 70%); pointer-events: none;"></div>
-  <div style="position: absolute; bottom: -100px; right: -100px; width: 450px; height: 450px; border-radius: 50%; background: radial-gradient(circle, rgba(124,58,237,0.06) 0%, transparent 70%); pointer-events: none;"></div>
+  <div style="position: absolute; top: -120px; left: -120px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(29,61,38,0.07) 0%, transparent 70%); pointer-events: none;"></div>
+  <div style="position: absolute; bottom: -100px; right: -100px; width: 450px; height: 450px; border-radius: 50%; background: radial-gradient(circle, rgba(29,61,38,0.04) 0%, transparent 70%); pointer-events: none;"></div>
   <div style="max-width: 800px; margin: 0 auto; text-align: center;">
 
     <!-- Section label -->
@@ -43,20 +43,72 @@ const socials = [
       Whether you have a cloud challenge to tackle, a project to collaborate on, or just want to connect — my inbox is always open.
     </p>
 
-    <!-- Primary email CTA -->
-    <div class="gsap-reveal" style="margin-bottom: 4rem;">
-      <a
-        href="mailto:me@chaztech.co.uk"
-        class="btn-primary"
-        style="font-size: 1.1rem; padding: 1.1rem 2.5rem; display: inline-flex;"
-        id="email-cta"
-      >
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-          <polyline points="22,6 12,13 2,6"/>
-        </svg>
-        me@chaztech.co.uk
-      </a>
+    <!-- Primary email CTA + copy button -->
+    <!-- Combined email + copy pill -->
+    <div class="gsap-reveal" style="margin-bottom: 4rem; display: flex; justify-content: center;">
+      <div style="
+        display: inline-flex;
+        align-items: stretch;
+        background: #1d3d26;
+        border-radius: 100px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(29,61,38,0.25);
+      ">
+        <!-- Email link (left side) -->
+        <a
+          href="mailto:me@chaztech.co.uk"
+          id="email-cta"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.5rem 0.85rem 1.75rem;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+          "
+          class="email-pill-left"
+        >
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          me@chaztech.co.uk
+        </a>
+
+        <!-- Divider -->
+        <div style="width: 1px; background: rgba(255,255,255,0.15); flex-shrink: 0;"></div>
+
+        <!-- Copy button (right side, inside the pill) -->
+        <button
+          id="copy-email-btn"
+          title="Copy email address"
+          onclick="copyEmail()"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.85rem 1.25rem 0.85rem 1rem;
+            background: transparent;
+            color: rgba(255,255,255,0.75);
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+          "
+          class="copy-pill-right"
+        >
+          <svg id="copy-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          <span id="copy-label">Copy</span>
+        </button>
+      </div>
     </div>
 
     <!-- Divider -->
@@ -99,20 +151,41 @@ const socials = [
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    // Stagger all reveals in contact section
     gsap.utils.toArray('#contact .gsap-reveal').forEach((el, i) => {
       gsap.to(el, {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        delay: i * 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '#contact',
-          start: 'top 80%',
-          once: true
-        }
+        opacity: 1, y: 0, duration: 0.9, delay: i * 0.1, ease: 'power3.out',
+        scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }
       });
     });
   });
+
+  function copyEmail() {
+    navigator.clipboard.writeText('me@chaztech.co.uk').then(() => {
+      const btn   = document.getElementById('copy-email-btn');
+      const label = document.getElementById('copy-label');
+      const icon  = document.getElementById('copy-icon');
+
+      // Success state — bright white tick
+      label.textContent = 'Copied!';
+      btn.style.color = 'rgba(255,255,255,0.95)';
+      btn.style.background = 'rgba(255,255,255,0.1)';
+      icon.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+
+      // Reset after 2s
+      setTimeout(() => {
+        label.textContent = 'Copy';
+        btn.style.color = 'rgba(255,255,255,0.75)';
+        btn.style.background = 'transparent';
+        icon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>';
+      }, 2000);
+    }).catch(() => {
+      // Fallback: select text approach
+      const el = document.createElement('textarea');
+      el.value = 'me@chaztech.co.uk';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+    });
+  }
 </script>

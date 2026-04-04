@@ -1,108 +1,72 @@
 ---
+const tealColor = '#1d3d26';
+const tealBg    = 'rgba(29,61,38,0.07)';
+
 const skills = [
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>`,
-    label: 'Azure',
-    color: '#0078d4',
-    bg: 'rgba(0,120,212,0.08)',
-    title: 'Microsoft Azure',
+    label: 'Azure', title: 'Microsoft Azure',
     desc: 'IaaS/PaaS architecture, AKS, App Services, Azure Functions, VNets, Storage, Identity, and enterprise landing zones.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>`,
-    label: 'Kubernetes',
-    color: '#326ce5',
-    bg: 'rgba(50,108,229,0.08)',
-    title: 'Kubernetes & Helm',
-    desc: 'AKS cluster management, Helm chart packaging, Kubernetes RBAC, ingress controllers, and GitOps with ArgoCD.'
+    label: 'Kubernetes', title: 'Kubernetes & Helm',
+    desc: 'AKS cluster management, Helm chart packaging, RBAC, ingress controllers, and GitOps with ArgoCD.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-    label: 'Terraform',
-    color: '#7b42bc',
-    bg: 'rgba(123,66,188,0.08)',
-    title: 'Terraform / IaC',
+    label: 'Terraform', title: 'Terraform / IaC',
     desc: 'Infrastructure as Code with Terraform modules, remote state management, and policy-as-code for Azure and AWS.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4"/></svg>`,
-    label: 'CI/CD',
-    color: '#0066cc',
-    bg: 'rgba(0,102,204,0.08)',
-    title: 'Azure DevOps & Jenkins',
+    label: 'CI/CD', title: 'Azure DevOps & Jenkins',
     desc: 'End-to-end CI/CD pipelines with Azure DevOps and Jenkins — build, test, deploy, and release automation at scale.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>`,
-    label: 'Docker',
-    color: '#2496ed',
-    bg: 'rgba(36,150,237,0.08)',
-    title: 'Docker & Containers',
+    label: 'Docker', title: 'Docker & Containers',
     desc: 'Containerising applications with Docker, multi-stage builds, container registries, and orchestrating workloads on AKS.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
-    label: 'Monitoring',
-    color: '#e8336d',
-    bg: 'rgba(232,51,109,0.08)',
-    title: 'Prometheus & Grafana',
+    label: 'Monitoring', title: 'Prometheus & Grafana',
     desc: 'Infrastructure and application observability with Prometheus metrics, Grafana dashboards, and New Relic APM.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>`,
-    label: 'Git',
-    color: '#f05032',
-    bg: 'rgba(240,80,50,0.08)',
-    title: 'Git & Version Control',
+    label: 'Git', title: 'Git & Version Control',
     desc: 'Git branching strategies, pull request workflows, trunk-based development, and GitOps deployment patterns.'
   },
   {
-    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-4.1-.49-7.27-4.02-7.27-8.18 0-.52.06-1.04.15-1.55l5.12 5.12v1c0 1.1.9 2 2 2v1.61zm6.93-2.02c-.28-.84-1.05-1.45-1.98-1.45h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41C17.92 5.77 20 8.65 20 12c0 2.08-.81 3.98-2.07 5.41z"/></svg>`,
-    label: 'AWS',
-    color: '#ff9900',
-    bg: 'rgba(255,153,0,0.08)',
-    title: 'Amazon Web Services',
-    desc: 'Multi-cloud experience with AWS EC2, S3, Lambda, IAM, and VPC — supporting migration and hybrid cloud architectures.'
-  },
-  {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
-    label: 'Ansible',
-    color: '#ee0000',
-    bg: 'rgba(238,0,0,0.08)',
-    title: 'Ansible & Automation',
+    label: 'Ansible', title: 'Ansible & Automation',
     desc: 'Configuration management and infrastructure automation with Ansible playbooks, roles, and AWX for enterprise scale.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
-    label: 'PowerShell',
-    color: '#5391fe',
-    bg: 'rgba(83,145,254,0.08)',
-    title: 'PowerShell & Scripting',
-    desc: 'Enterprise automation, Azure resource management, DSC configurations, and cross-platform scripting with PowerShell.'
+    label: 'PowerShell', title: 'PowerShell & Scripting',
+    desc: 'Enterprise automation, Azure resource management, DSC configurations, and cross-platform scripting.'
+  },
+  {
+    icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-4.1-.49-7.27-4.02-7.27-8.18 0-.52.06-1.04.15-1.55l5.12 5.12v1c0 1.1.9 2 2 2v1.61zm6.93-2.02c-.28-.84-1.05-1.45-1.98-1.45h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41C17.92 5.77 20 8.65 20 12c0 2.08-.81 3.98-2.07 5.41z"/></svg>`,
+    label: 'AWS', title: 'Amazon Web Services',
+    desc: 'Multi-cloud experience with AWS EC2, S3, Lambda, IAM, and VPC — supporting migration and hybrid cloud architectures.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-    label: 'WVD',
-    color: '#00b4d8',
-    bg: 'rgba(0,180,216,0.08)',
-    title: 'Windows Virtual Desktop',
+    label: 'WVD', title: 'Azure Virtual Desktop',
     desc: 'Azure Virtual Desktop (WVD) design, deployment, and management — delivering scalable remote working platforms.'
   },
   {
     icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>`,
-    label: 'TypeScript',
-    color: '#3178c6',
-    bg: 'rgba(49,120,198,0.08)',
-    title: 'TypeScript & React',
-    desc: 'Full-stack development with TypeScript, React, and Astro — building cloud-connected web applications and internal tooling.'
+    label: 'TypeScript', title: 'TypeScript & React',
+    desc: 'Full-stack development with TypeScript, React, and Astro — building cloud-connected web applications.'
   },
 ];
 ---
 
-<section id="skills" style="background: #fafaf9; padding: 10rem 2rem; position: relative; overflow: hidden;">
-  <!-- Decorative background shapes -->
-  <div style="position: absolute; top: -80px; right: -80px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(79,70,229,0.06) 0%, transparent 70%); pointer-events: none;"></div>
-  <div style="position: absolute; bottom: -80px; left: -80px; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 70%); pointer-events: none;"></div>
+<section id="skills" style="background: #f4f0e6; padding: 7rem 2rem; position: relative; overflow: hidden;">
   <div style="max-width: 1200px; margin: 0 auto; position: relative;">
 
     <!-- Section header -->
@@ -118,25 +82,25 @@ const skills = [
     </div>
 
     <!-- Skills grid -->
-    <div id="skills-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
+    <div id="skills-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
       {skills.map((skill, i) => (
         <div
           class="skill-card gsap-scale-in"
           data-index={i}
-          style={`border-top: 3px solid ${skill.color};`}
+          style={`border-top: 3px solid ${tealColor};`}
         >
           <!-- Icon -->
-          <div style={`width: 52px; height: 52px; border-radius: 14px; background: ${skill.bg}; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: ${skill.color};`} set:html={skill.icon} />
+          <div style={`width: 44px; height: 44px; border-radius: 10px; background: ${tealBg}; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: ${tealColor};`} set:html={skill.icon} />
 
-          <!-- Label pill -->
-          <div style={`display: inline-block; background: ${skill.bg}; color: ${skill.color}; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border-radius: 100px; padding: 0.25rem 0.75rem; margin-bottom: 0.75rem;`}>
+          <!-- Label -->
+          <div style={`display: inline-block; background: ${tealBg}; color: ${tealColor}; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; padding: 0.2rem 0.6rem; margin-bottom: 0.6rem;`}>
             {skill.label}
           </div>
 
-          <h3 style="font-size: 1.05rem; font-weight: 700; color: #1d1d1f; margin-bottom: 0.75rem; letter-spacing: -0.01em;">
+          <h3 style="font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; letter-spacing: -0.01em;">
             {skill.title}
           </h3>
-          <p style="font-size: 0.88rem; color: #6e6e73; line-height: 1.65;">
+          <p style="font-size: 0.82rem; color: #64748b; line-height: 1.6;">
             {skill.desc}
           </p>
         </div>
