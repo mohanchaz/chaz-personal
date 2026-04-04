@@ -1,191 +1,129 @@
 ---
 const socials = [
-  {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/mohankumarramamoorthy/',
-    icon: `<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>`,
-  },
-  {
-    name: 'GitHub',
-    href: 'https://github.com/mohanchaz',
-    icon: `<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>`,
-  },
-  {
-    name: 'Email',
-    href: 'mailto:me@chaztech.co.uk',
-    icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
-  },
-  {
-    name: 'Instagram',
-    href: 'https://www.instagram.com/mohanchaz',
-    icon: `<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`,
-  },
+  { name:'LinkedIn', href:'https://www.linkedin.com/in/mohankumarramamoorthy/', color:'#0a66c2', icon:`<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>` },
+  { name:'GitHub', href:'https://github.com/mohanchaz', color:'#24292e', icon:`<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>` },
+  { name:'Email', href:'mailto:me@chaztech.co.uk', color:'#ea4335', icon:`<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>` },
+  { name:'Instagram', href:'https://www.instagram.com/mohanchaz', color:'#e1306c', icon:`<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>` },
 ];
 ---
 
-<section id="contact" style="background: #f4f0e6; padding: 10rem 2rem; position: relative; overflow: hidden;">
-  <!-- Decorative background blobs -->
-  <div style="position: absolute; top: -120px; left: -120px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(29,61,38,0.07) 0%, transparent 70%); pointer-events: none;"></div>
-  <div style="position: absolute; bottom: -100px; right: -100px; width: 450px; height: 450px; border-radius: 50%; background: radial-gradient(circle, rgba(29,61,38,0.04) 0%, transparent 70%); pointer-events: none;"></div>
-  <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+<!-- ONOS: warm grey contact section -->
+<section id="contact" style="background:#e8e4de;padding:7rem 2.5rem;position:relative;overflow:hidden;">
+  <div style="max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1;">
 
-    <!-- Section label -->
-    <span class="section-label section-label-blue gsap-reveal">Say Hello</span>
+    <div class="gsap-reveal" style="margin-bottom:1rem;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:#1e5a96;margin-bottom:0.5rem;">Say Hello</h2>
+      <div style="width:48px;height:3px;background:#1e5a96;border-radius:2px;margin:0 auto 2rem;"></div>
+    </div>
 
-    <!-- Headline -->
-    <h2 class="display-xl gsap-reveal" style="margin-bottom: 2rem;">
-      Let's build<br/>
-      <span class="gradient-blue">something great.</span>
-    </h2>
+    <h3 class="gsap-reveal" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;color:#0d2b4e;margin-bottom:1.5rem;">
+      Let's build<br/>something great.
+    </h3>
 
-    <!-- Sub text -->
-    <p class="gsap-reveal" style="font-size: 1.15rem; color: #6e6e73; line-height: 1.75; max-width: 560px; margin: 0 auto 3.5rem; font-weight: 450;">
+    <p class="gsap-reveal" style="font-family:'Nunito Sans',sans-serif;font-size:1.05rem;color:#4a5568;line-height:1.8;max-width:520px;margin:0 auto 3rem;">
       Whether you have a cloud challenge to tackle, a project to collaborate on, or just want to connect — my inbox is always open.
     </p>
 
-    <!-- Primary email CTA + copy button -->
-    <!-- Combined email + copy pill -->
-    <div class="gsap-reveal" style="margin-bottom: 4rem; display: flex; justify-content: center;">
-      <div style="
-        display: inline-flex;
-        align-items: stretch;
-        background: #1d3d26;
-        border-radius: 100px;
-        overflow: hidden;
-        box-shadow: 0 4px 16px rgba(29,61,38,0.25);
-      ">
-        <!-- Email link (left side) -->
-        <a
-          href="mailto:me@chaztech.co.uk"
-          id="email-cta"
-          style="
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.85rem 1.5rem 0.85rem 1.75rem;
-            color: white;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background 0.2s ease;
-          "
-          class="email-pill-left"
-        >
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22,6 12,13 2,6"/>
-          </svg>
+    <!-- Email pill -->
+    <div class="gsap-reveal" style="margin-bottom:3rem;display:flex;justify-content:center;">
+      <div style="display:inline-flex;align-items:stretch;background:#e6f2f9;border:1.5px solid rgba(30,90,150,0.2);border-radius:3px;overflow:hidden;box-shadow:0 4px 24px rgba(30,90,150,0.1);" class="email-pill-wrap">
+        <div style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 1.5rem 0.9rem 1.75rem;color:#0d2b4e;font-family:'Nunito Sans',sans-serif;font-size:0.95rem;font-weight:700;">
+          <svg width="16" height="16" fill="none" stroke="#1e5a96" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           me@chaztech.co.uk
-        </a>
-
-        <!-- Divider -->
-        <div style="width: 1px; background: rgba(255,255,255,0.15); flex-shrink: 0;"></div>
-
-        <!-- Copy button (right side, inside the pill) -->
-        <button
-          id="copy-email-btn"
-          title="Copy email address"
-          onclick="copyEmail()"
-          style="
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.85rem 1.25rem 0.85rem 1rem;
-            background: transparent;
-            color: rgba(255,255,255,0.75);
-            font-size: 0.78rem;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-          "
-          class="copy-pill-right"
-        >
-          <svg id="copy-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-          </svg>
-          <span id="copy-label">Copy</span>
+        </div>
+        <div style="width:1px;background:rgba(30,90,150,0.15);flex-shrink:0;margin:0.65rem 0;"></div>
+        <button id="copy-email-btn" onclick="copyEmail()" style="display:inline-flex;align-items:center;justify-content:center;padding:0.9rem 1.25rem;background:transparent;color:#6b7a8d;border:none;cursor:pointer;transition:color 0.2s ease;">
+          <svg id="copy-icon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
         </button>
       </div>
     </div>
 
     <!-- Divider -->
-    <div class="gsap-reveal" style="display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; max-width: 400px; margin-left: auto; margin-right: auto;">
-      <div style="flex: 1; height: 1px; background: rgba(0,0,0,0.1);"></div>
-      <span style="font-size: 0.85rem; color: #6e6e73; font-weight: 500;">or find me on</span>
-      <div style="flex: 1; height: 1px; background: rgba(0,0,0,0.1);"></div>
+    <div class="gsap-reveal" style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2.5rem;max-width:360px;margin-left:auto;margin-right:auto;">
+      <div style="flex:1;height:1px;background:rgba(13,43,78,0.12);"></div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#9ba8c0;letter-spacing:0.08em;text-transform:uppercase;">or find me on</span>
+      <div style="flex:1;height:1px;background:rgba(13,43,78,0.12);"></div>
     </div>
 
-  <div class="gsap-reveal" style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-      {[
-        { name: 'LinkedIn', href: 'https://www.linkedin.com/in/mohankumarramamoorthy/', color: '#0a66c2', icon: socials[0].icon },
-        { name: 'GitHub', href: 'https://github.com/mohanchaz', color: '#171515', icon: socials[1].icon },
-        { name: 'Email', href: 'mailto:me@chaztech.co.uk', color: '#e8336d', icon: socials[2].icon },
-        { name: 'Instagram', href: 'https://www.instagram.com/mohanchaz', color: '#e1306c', icon: socials[3].icon },
-      ].map(s => (
-        <a
-          href={s.href}
-          aria-label={s.name}
-          class="social-link"
-          title={s.name}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={`--hover-color: ${s.color};`}
-          set:html={s.icon}
+    <!-- Social links - ONOS style (light bg, orange hover) -->
+    <div class="gsap-reveal" style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem;">
+      {socials.map(s => (
+        <a href={s.href} aria-label={s.name} title={s.name} target="_blank" rel="noopener noreferrer"
+          style="display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:3px;background:#ffffff;color:#0d2b4e;border:1.5px solid rgba(13,43,78,0.12);box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:all 0.25s ease;text-decoration:none;"
+          class="onos-social" set:html={s.icon}
         />
       ))}
     </div>
 
-    <!-- Location + availability note -->
-    <div class="gsap-reveal" style="margin-top: 4rem; display: inline-flex; align-items: center; gap: 0.75rem; background: white; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; padding: 1rem 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.04);">
-      <svg width="18" height="18" fill="none" stroke="#6e6e73" stroke-width="2" viewBox="0 0 24 24">
-        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
-        <circle cx="12" cy="10" r="3"/>
-      </svg>
-      <span style="font-size: 0.9rem; color: #6e6e73; font-weight: 500;">Based in London, UK · Open to remote worldwide</span>
+    <!-- Info strip -->
+    <div class="gsap-reveal" style="display:inline-flex;align-items:center;gap:1.5rem;background:#ffffff;border:1px solid rgba(13,43,78,0.1);border-radius:3px;padding:1.25rem 2rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <svg width="14" height="14" fill="none" stroke="#6b7a8d" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span style="font-family:'Nunito Sans',sans-serif;font-size:0.85rem;color:#6b7a8d;">London, United Kingdom</span>
+      </div>
     </div>
   </div>
 </section>
 
+<style>
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.35} }
+  .email-pill-wrap:hover { border-color:rgba(30,90,150,0.4) !important; box-shadow:0 8px 32px rgba(30,90,150,0.2) !important; background:#d4e8f5 !important; }
+  #copy-email-btn:hover { color:#1e5a96 !important; }
+  .onos-social:hover { background:#1e5a96 !important; color:white !important; border-color:#1e5a96 !important; transform:translateY(-2px); box-shadow:0 4px 16px rgba(30,90,150,0.35) !important; }
+</style>
+
 <script is:inline>
+  function copyEmail() {
+    const email = 'me@chaztech.co.uk';
+    
+    // Try modern Clipboard API first
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(() => {
+        updateCopyUI();
+      }).catch(() => {
+        // Fallback to older method
+        copyWithExecCommand(email);
+      });
+    } else {
+      // Fallback for older browsers
+      copyWithExecCommand(email);
+    }
+    
+    function copyWithExecCommand(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      
+      try {
+        document.execCommand('copy');
+        updateCopyUI();
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      
+      document.body.removeChild(textarea);
+    }
+    
+    function updateCopyUI() {
+      const icon = document.getElementById('copy-icon');
+      const btn = document.getElementById('copy-email-btn');
+      if (icon && btn) {
+        icon.innerHTML = '<polyline points="20 6 9 17 4 12"></polyline>';
+        btn.style.color = '#1e5a96';
+        setTimeout(() => {
+          icon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>';
+          btn.style.color = '#6b7a8d';
+        }, 2000);
+      }
+    }
+  }
+  
   document.addEventListener('DOMContentLoaded', () => {
     gsap.utils.toArray('#contact .gsap-reveal').forEach((el, i) => {
-      gsap.to(el, {
-        opacity: 1, y: 0, duration: 0.9, delay: i * 0.1, ease: 'power3.out',
-        scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }
-      });
+      gsap.to(el, { opacity: 1, y: 0, duration: 0.9, delay: i * 0.12, ease: 'power3.out', scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true } });
     });
   });
-
-  function copyEmail() {
-    navigator.clipboard.writeText('me@chaztech.co.uk').then(() => {
-      const btn   = document.getElementById('copy-email-btn');
-      const label = document.getElementById('copy-label');
-      const icon  = document.getElementById('copy-icon');
-
-      // Success state — bright white tick
-      label.textContent = 'Copied!';
-      btn.style.color = 'rgba(255,255,255,0.95)';
-      btn.style.background = 'rgba(255,255,255,0.1)';
-      icon.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
-
-      // Reset after 2s
-      setTimeout(() => {
-        label.textContent = 'Copy';
-        btn.style.color = 'rgba(255,255,255,0.75)';
-        btn.style.background = 'transparent';
-        icon.innerHTML = '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>';
-      }, 2000);
-    }).catch(() => {
-      // Fallback: select text approach
-      const el = document.createElement('textarea');
-      el.value = 'me@chaztech.co.uk';
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-    });
-  }
 </script>

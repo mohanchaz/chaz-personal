@@ -1,169 +1,120 @@
 ---
 ---
 
-<section id="about" style="background: #f4f0e6; padding: 10rem 2rem; overflow: hidden;">
-  <div style="max-width: 1200px; margin: 0 auto;">
+<!-- ONOS: warm grey section -->
+<section id="about" style="background:#e8e4de;padding:7rem 2.5rem;overflow:hidden;position:relative;">
 
-    <!-- Section label -->
-    <div class="gsap-reveal" style="text-align: center; margin-bottom: 5rem;">
-      <span class="section-label section-label-blue">About Me</span>
+  <div style="max-width:1200px;margin:0 auto;position:relative;z-index:1;">
 
-      <!-- Large pull quote centered -->
-      <blockquote class="display-xl" style="max-width: 900px; margin: 0 auto; font-style: italic; color: #1d1d1f;">
-        "Azure, Kubernetes, Terraform — the stack I live in, the craft I love."
-      </blockquote>
+    <!-- Section header -->
+    <div class="gsap-reveal" style="margin-bottom:4rem;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:#1e5a96;letter-spacing:-0.02em;margin-bottom:0.5rem;">Our promise</h2>
+      <div style="width:48px;height:3px;background:#1e5a96;border-radius:2px;"></div>
     </div>
 
-    <!-- Two column: photo + text -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;">
+    <!-- Two column layout -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
 
-      <!-- Photo -->
-      <div class="gsap-reveal-left" style="position: relative;">
+      <!-- Left: image + stat card -->
+      <div class="gsap-reveal-left">
+        <!-- Visual card (navy, ONOS style) -->
         <div style="
-          width: 100%;
-          aspect-ratio: 4/5;
-          border-radius: 32px;
-          overflow: hidden;
-          box-shadow: 0 32px 80px rgba(0,0,0,0.12), 0 8px 24px rgba(0,0,0,0.08);
-          position: relative;
+          border-radius:4px;overflow:hidden;
+          box-shadow:0 8px 40px rgba(13,43,78,0.18);
+          background:linear-gradient(145deg,#0d2b4e,#1a6092);
+          aspect-ratio:4/5;
+          display:flex;align-items:center;justify-content:center;
+          position:relative;
         ">
-          <!-- AI-generated placeholder avatar -->
-          <div style="
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(145deg, #c7d9ff 0%, #ddd6fe 40%, #bae6fd 100%);
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-          ">
-            <!-- Person silhouette -->
-            <svg viewBox="0 0 200 220" style="width: 75%; height: auto; opacity: 0.4;" fill="#1d1d1f">
-              <circle cx="100" cy="65" r="45"/>
-              <path d="M10 220 C10 160 40 140 100 140 C160 140 190 160 190 220"/>
-            </svg>
-          </div>
-
-          <!-- Subtle color overlay -->
-          <div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(234,88,12,0.06) 100%);"></div>
+          <svg viewBox="0 0 300 350" style="width:80%;height:auto;opacity:0.8;" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="150" y1="60" x2="80" y2="140" stroke="rgba(42,157,143,0.4)" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="150" y1="60" x2="220" y2="140" stroke="rgba(42,157,143,0.4)" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="80" y1="140" x2="80" y2="230" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="220" y1="140" x2="220" y2="230" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="80" y1="230" x2="150" y2="290" stroke="rgba(224,123,42,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="220" y1="230" x2="150" y2="290" stroke="rgba(224,123,42,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+            <circle cx="150" cy="55" r="20" fill="rgba(42,157,143,0.5)" stroke="rgba(42,157,143,0.9)" stroke-width="2"/>
+            <path d="M140 55 C140 50 145 46 150 46 C157 46 162 50 163 55" stroke="rgba(255,255,255,0.8)" stroke-width="2" fill="none"/>
+            <circle cx="80" cy="140" r="16" fill="rgba(26,96,146,0.6)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+            <rect x="71" y="133" width="18" height="14" rx="2" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="none"/>
+            <circle cx="220" cy="140" r="16" fill="rgba(26,96,146,0.6)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+            <path d="M212 144 L228 144 M220 136 L220 144" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="80" cy="230" r="14" fill="rgba(13,43,78,0.5)" stroke="rgba(42,157,143,0.4)" stroke-width="1.5"/>
+            <circle cx="220" cy="230" r="14" fill="rgba(13,43,78,0.5)" stroke="rgba(42,157,143,0.4)" stroke-width="1.5"/>
+            <circle cx="150" cy="290" r="12" fill="rgba(224,123,42,0.4)" stroke="rgba(224,123,42,0.7)" stroke-width="1.5"/>
+            <text x="150" y="28" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="rgba(42,157,143,0.8)">Azure Cloud</text>
+            <text x="48" y="138" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="rgba(255,255,255,0.5)">AKS</text>
+            <text x="252" y="138" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="rgba(255,255,255,0.5)">IaC</text>
+            <text x="150" y="315" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="rgba(224,123,42,0.7)">CI/CD</text>
+          </svg>
+          <!-- Top accent bar -->
+          <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#1e5a96;"></div>
         </div>
 
-        <!-- Floating badge: years of experience -->
+        <!-- Floating stat -->
         <div style="
-          position: absolute;
-          bottom: -2rem;
-          right: -2rem;
-          background: white;
-          border-radius: 20px;
-          padding: 1.25rem 1.75rem;
-          box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-          border: 1px solid rgba(0,0,0,0.06);
-          text-align: center;
+          background:#ffffff;border-radius:4px;
+          padding:1.25rem 1.75rem;
+          box-shadow:0 8px 32px rgba(13,43,78,0.14);
+          border-left:4px solid #1e5a96;
+          display:inline-flex;gap:2.5rem;
+          margin-top:1.5rem;
         ">
-          <div style="font-size: 2.5rem; font-weight: 800; color: #1d3d26; letter-spacing: -0.04em; line-height: 1;">8+</div>
-          <div style="font-size: 0.8rem; font-weight: 600; color: #4a7c59; margin-top: 0.25rem;">Years of Experience</div>
+          {[{n:'8+',l:'Years Experience'},{n:'3×',l:'MS Certified'},{n:'50+',l:'Projects'}].map(s => (
+            <div style="text-align:center;">
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.6rem;font-weight:800;color:#0d2b4e;line-height:1;">{s.n}</div>
+              <div style="font-family:'Nunito Sans',sans-serif;font-size:0.72rem;font-weight:700;color:#6b7a8d;margin-top:0.2rem;text-transform:uppercase;letter-spacing:0.04em;">{s.l}</div>
+            </div>
+          ))}
         </div>
       </div>
 
-      <!-- Text content -->
+      <!-- Right: text blocks (ONOS promise-style) -->
       <div class="gsap-reveal-right">
-        <h2 class="display-lg" style="margin-bottom: 2rem;">
-          Senior Cloud Engineer. <br/>
-          <span class="gradient-blue">Builder at heart.</span>
-        </h2>
 
-        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-          <p style="font-size: 1.1rem; color: #4a7c59; line-height: 1.75; font-weight: 450;">
-            I'm Mohankumar Ramamoorthy, a Senior Cloud Engineer currently at Transport for London (TfL), and 3× Microsoft Certified — including Azure DevOps Engineer Expert.
-          </p>
-          <p style="font-size: 1.1rem; color: #4a7c59; line-height: 1.75; font-weight: 450;">
-            My expertise spans Microsoft Azure and AWS, with deep hands-on experience in Kubernetes, Terraform, Azure DevOps, Docker, Helm, CI/CD, Prometheus, Grafana, Ansible, and New Relic. I've worked across TCS, KPMG, and TfL — from enterprise migrations to cloud-native platform engineering.
-          </p>
-          <p style="font-size: 1.1rem; color: #4a7c59; line-height: 1.75; font-weight: 450;">
-            Outside of work, I build personal projects that blend cloud infrastructure with modern web experiences. Based in London, originally from Chennai.
-          </p>
-        </div>
-
-        <div style="display: flex; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap;">
+        <!-- Promise items - ONOS heading+image style -->
+        <div style="display:flex;flex-direction:column;gap:2rem;margin-bottom:2.5rem;">
           {[
-            { num: '8+', label: 'Years in Cloud' },
-            { num: '3×', label: 'MS Certified' },
-            { num: 'TfL', label: 'Current Employer' },
-          ].map(stat => (
-            <div style="flex: 1; min-width: 100px; background: white; border-radius: 16px; padding: 1.25rem; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 2px 12px rgba(0,0,0,0.04); text-align: center;">
-              <div style="font-size: 1.75rem; font-weight: 800; color: #1d1d1f; letter-spacing: -0.04em;">{stat.num}</div>
-              <div style="font-size: 0.8rem; font-weight: 600; color: #4a7c59; margin-top: 0.25rem;">{stat.label}</div>
+            {title:'Senior Cloud Engineer.', subtitle:'Builder at heart.', body:"I'm Mohankumar Ramamoorthy, a Senior Cloud Engineer currently at Transport for London — one of the world's most complex transport networks. 3× Microsoft Certified, including Azure DevOps Engineer Expert."},
+            {title:'Enterprise Scale.', subtitle:'Real-world delivery.', body:'My expertise spans Microsoft Azure and AWS, with deep hands-on experience in Kubernetes, Terraform, Azure DevOps, Docker, Helm, CI/CD, Prometheus, Grafana, Ansible, and New Relic — across TCS, KPMG, and TfL.'},
+            {title:'London-based.', subtitle:'Home is where the code is.', body:'Outside of work, I build personal projects blending cloud infrastructure with modern web experiences. Based in London, available for senior cloud engineering opportunities.'},
+          ].map(item => (
+            <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+              <div style="width:4px;flex-shrink:0;background:linear-gradient(to bottom,#1e5a96,rgba(30,90,150,0.2));border-radius:2px;min-height:80px;margin-top:4px;"></div>
+              <div>
+                <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.05rem;font-weight:800;color:#0d2b4e;margin-bottom:0.1rem;">{item.title}</h3>
+                <p style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.88rem;font-weight:600;color:#1e5a96;margin-bottom:0.5rem;">{item.subtitle}</p>
+                <p style="font-family:'Nunito Sans',sans-serif;font-size:0.9rem;color:#4a5568;line-height:1.75;">{item.body}</p>
+              </div>
             </div>
           ))}
         </div>
 
-        <div style="margin-top: 2.5rem;">
-          <a href="#contact" class="btn-primary" style="display: inline-flex;">
-            Let's connect
-            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
+        <a href="#contact" class="btn-primary">
+          Let's connect
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  @media (max-width: 768px) {
-    /* Stack the two-column grid */
-    #about > div > div:last-of-type {
-      grid-template-columns: 1fr !important;
-      gap: 2.5rem !important;
-    }
-
-    /* Hide the photo card on mobile — text is sufficient */
-    #about .gsap-reveal-left { display: none !important; }
-
-    /* Tighten the pull quote on mobile */
-    #about blockquote {
-      font-size: clamp(1.4rem, 6vw, 2rem) !important;
-      text-align: center;
-    }
-
-    /* Stat pills — equal sizing on mobile */
-    #about .gsap-reveal-right > div:last-of-type {
-      gap: 0.75rem !important;
-    }
-
-    /* CTA button full-width on mobile */
-    #about a.btn-primary {
-      display: flex !important;
-      width: 100%;
-      justify-content: center;
-    }
+  @media (max-width:900px) {
+    #about > div > div:last-of-type { grid-template-columns:1fr !important; gap:3rem !important; }
+    #about .gsap-reveal-left { display:none !important; }
   }
-
-  @media (max-width: 480px) {
-    #about blockquote {
-      font-size: clamp(1.2rem, 7vw, 1.6rem) !important;
-    }
+  @media (max-width:768px) {
+    #about a.btn-primary { display:flex !important; width:100%; justify-content:center; }
   }
 </style>
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    // About section reveals
     gsap.utils.toArray('#about .gsap-reveal').forEach(el => {
-      gsap.to(el, {
-        opacity: 1, y: 0, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
-      });
+      gsap.to(el, { opacity:1,y:0,duration:1,ease:'power3.out', scrollTrigger:{trigger:el,start:'top 85%',once:true} });
     });
-
-    gsap.to('#about .gsap-reveal-left', {
-      opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
-      scrollTrigger: { trigger: '#about .gsap-reveal-left', start: 'top 80%', once: true }
-    });
-
-    gsap.to('#about .gsap-reveal-right', {
-      opacity: 1, x: 0, duration: 1.2, ease: 'power3.out',
-      scrollTrigger: { trigger: '#about .gsap-reveal-right', start: 'top 80%', once: true }
-    });
+    gsap.to('#about .gsap-reveal-left', { opacity:1,x:0,duration:1.2,ease:'power3.out', scrollTrigger:{trigger:'#about .gsap-reveal-left',start:'top 80%',once:true} });
+    gsap.to('#about .gsap-reveal-right', { opacity:1,x:0,duration:1.2,ease:'power3.out', scrollTrigger:{trigger:'#about .gsap-reveal-right',start:'top 80%',once:true} });
   });
 </script>

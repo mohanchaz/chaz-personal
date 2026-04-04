@@ -1,52 +1,40 @@
 ---
 const year = new Date().getFullYear();
 const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label:'About', href:'#about' },
+  { label:'Skills', href:'#skills' },
+  { label:'Experience', href:'#experience' },
+  { label:'Projects', href:'#projects' },
+  { label:'Contact', href:'#contact' },
 ];
 ---
 
-<footer style="background: #1d1d1f; padding: 3rem 2rem;">
-  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+<!-- ONOS dark navy footer -->
+<footer style="background:#0a2240;padding:3rem 2.5rem;border-top:3px solid #1e5a96;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;">
 
-    <!-- Logo -->
-    <a href="#hero" style="font-weight: 800; font-size: 1.1rem; color: white; text-decoration: none; letter-spacing: -0.02em;">
-      MR<span style="color: #2a5535;">.</span>
+    <a href="#hero" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.15rem;color:#ffffff;text-decoration:none;letter-spacing:-0.02em;">
+      MR<span style="color:#1e5a96;font-weight:400;">.</span>
     </a>
 
-    <!-- Nav links -->
-    <nav style="display: flex; gap: 2rem; flex-wrap: wrap;">
+    <nav style="display:flex;gap:0.1rem;flex-wrap:wrap;">
       {links.map(link => (
-        <a href={link.href} style="color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s ease;" class="footer-link">
+        <a href={link.href} style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.85rem;font-weight:600;transition:color 0.2s ease;padding:0.35rem 0.875rem;border-radius:2px;font-family:'Nunito Sans',sans-serif;" class="footer-link">
           {link.label}
         </a>
       ))}
     </nav>
 
-    <!-- Copyright -->
-    <p style="color: rgba(255,255,255,0.35); font-size: 0.82rem;">
-      © {year} Mohankumar Ramamoorthy. Built with Astro & ❤️
+    <p style="font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,0.2);font-size:0.72rem;letter-spacing:0.02em;">
+      © {year} Mohankumar Ramamoorthy
     </p>
   </div>
 </footer>
 
 <style>
-  .footer-link { transition: color 0.2s ease; }
-  .footer-link:hover { color: rgba(255,255,255,0.9) !important; }
-
-  @media (max-width: 640px) {
-    footer > div {
-      flex-direction: column !important;
-      align-items: center !important;
-      text-align: center;
-      gap: 1.25rem !important;
-    }
-    footer nav {
-      justify-content: center !important;
-      gap: 1.25rem !important;
-    }
+  .footer-link:hover { color:rgba(255,255,255,0.8) !important; background:rgba(255,255,255,0.06) !important; }
+  @media (max-width:640px) {
+    footer > div { flex-direction:column !important; align-items:center !important; text-align:center; gap:1.25rem !important; }
+    footer nav { justify-content:center !important; }
   }
 </style>

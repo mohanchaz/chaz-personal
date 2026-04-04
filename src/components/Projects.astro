@@ -1,177 +1,82 @@
 ---
 const projects = [
-  {
-    id: 'wealthtrack',
-    label: 'Personal Finance',
-    labelColor: '#30d158',
-    title: 'WealthTrack',
-    tagline: 'Know your true wealth at a glance.',
-    desc: 'A privacy-first personal finance dashboard for Indian investors. Tracks 20+ asset classes — stocks, MFs, EPF, crypto, gold, real estate — with live portfolio analytics. Built with React, TypeScript, Supabase, and deployed on Cloudflare Pages.',
-    tags: ['React', 'TypeScript', 'Supabase', 'Cloudflare'],
-    link: '#',
-    gradient: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%)',
-    accent: '#30d158',
-    iconBg: '#30d158',
-    icon: `<svg width="28" height="28" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.39-2.1 1.39-1.6 0-2.23-.72-2.32-1.64H8.04c.1 1.7 1.36 2.66 2.86 2.97V19h2.34v-1.67c1.52-.29 2.72-1.16 2.73-2.77-.01-2.2-1.9-2.96-3.66-3.42z"/></svg>`,
+  { id:'aks-platform', label:'Open Source', title:'AKS Platform Blueprints', tagline:'Enterprise Kubernetes made repeatable.',
+    desc:'A collection of production-ready Terraform modules and Helm charts for bootstrapping AKS clusters with everything baked in from day one — RBAC, monitoring, ingress, GitOps, and network policies. Used to rapidly spin up compliant clusters across environments.',
+    tags:['Terraform','Kubernetes','Helm','GitHub Actions','Azure'], link:'#', accent:'#1a6092',
+    bgPattern:`<circle cx="180" cy="130" r="7" fill="rgba(26,96,146,0.7)"/><circle cx="100" cy="80" r="5" fill="rgba(26,96,146,0.4)"/><circle cx="260" cy="80" r="5" fill="rgba(26,96,146,0.4)"/><circle cx="80" cy="190" r="4" fill="rgba(26,96,146,0.3)"/><circle cx="280" cy="190" r="4" fill="rgba(26,96,146,0.3)"/><circle cx="180" cy="220" r="4" fill="rgba(26,96,146,0.3)"/><line x1="180" y1="130" x2="100" y2="80" stroke="rgba(26,96,146,0.3)" stroke-width="1.5" stroke-dasharray="5,4"/><line x1="180" y1="130" x2="260" y2="80" stroke="rgba(26,96,146,0.3)" stroke-width="1.5" stroke-dasharray="5,4"/><line x1="180" y1="130" x2="80" y2="190" stroke="rgba(26,96,146,0.2)" stroke-width="1.5" stroke-dasharray="5,4"/><line x1="180" y1="130" x2="280" y2="190" stroke="rgba(26,96,146,0.2)" stroke-width="1.5" stroke-dasharray="5,4"/><line x1="180" y1="130" x2="180" y2="220" stroke="rgba(26,96,146,0.2)" stroke-width="1.5" stroke-dasharray="5,4"/><circle cx="180" cy="130" r="45" fill="none" stroke="rgba(26,96,146,0.08)" stroke-width="1.5"/>`,
   },
-  {
-    id: 'aks-platform',
-    label: 'Open Source',
-    labelColor: '#0066cc',
-    title: 'AKS Platform Blueprints',
-    tagline: 'Enterprise Kubernetes made repeatable.',
-    desc: 'A collection of production-ready Terraform modules and Helm charts for bootstrapping AKS clusters with everything you need — RBAC, monitoring, ingress, GitOps, and network policies — baked in from day one.',
-    tags: ['Terraform', 'Kubernetes', 'Helm', 'GitHub Actions'],
-    link: '#',
-    gradient: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%)',
-    accent: '#0066cc',
-    iconBg: '#0066cc',
-    icon: `<svg width="28" height="28" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>`,
+  { id:'cloud-dashboard', label:'Internal Tool', title:'Cloud Cost Intelligence', tagline:'FinOps visibility for platform teams.',
+    desc:'An internal FinOps dashboard surfacing real-time Azure cost analytics, anomaly detection, and resource rightsizing recommendations. Integrates Azure Cost Management APIs with a clean UI and automated weekly Slack digests for engineering leads.',
+    tags:['Azure APIs','Python','Power BI','Slack'], link:'#', accent:'#1e5a96',
+    bgPattern:`<rect x="40" y="60" width="80" height="50" rx="4" fill="rgba(224,123,42,0.08)" stroke="rgba(224,123,42,0.25)" stroke-width="1.5"/><rect x="150" y="40" width="80" height="50" rx="4" fill="rgba(224,123,42,0.06)" stroke="rgba(224,123,42,0.2)" stroke-width="1.5"/><rect x="260" y="70" width="80" height="50" rx="4" fill="rgba(224,123,42,0.08)" stroke="rgba(224,123,42,0.25)" stroke-width="1.5"/><text x="80" y="91" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="rgba(224,123,42,0.7)">£42k</text><text x="190" y="71" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="rgba(224,123,42,0.6)">-18%</text><text x="300" y="101" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="rgba(224,123,42,0.7)">AKS</text><polyline points="40,190 90,165 140,175 190,140 240,155 290,130 340,145" stroke="rgba(224,123,42,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/><polyline points="40,210 90,200 140,195 190,185 240,180 290,170 340,165" stroke="rgba(224,123,42,0.2)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="4,3"/>`,
   },
-  {
-    id: 'cloud-dashboard',
-    label: 'Internal Tool',
-    labelColor: '#5856d6',
-    title: 'Cloud Cost Intelligence',
-    tagline: 'FinOps visibility for platform teams.',
-    desc: 'An internal FinOps dashboard surfacing real-time Azure cost analytics, anomaly detection, and resource rightsizing recommendations. Integrates Azure Cost Management APIs with a clean React UI and automated weekly Slack digests.',
-    tags: ['React', 'Azure APIs', 'Python', 'Power BI'],
-    link: '#',
-    gradient: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 50%, #ddd6fe 100%)',
-    accent: '#5856d6',
-    iconBg: '#5856d6',
-    icon: `<svg width="28" height="28" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+  { id:'landing-zones', label:'Enterprise Architecture', title:'Multi-Cloud Landing Zones', tagline:'Enterprise-grade cloud governance.',
+    desc:'Comprehensive landing zone frameworks for Azure and AWS with built-in security, networking, identity, and policy controls. Terraform-driven infrastructure adhering to cloud adoption frameworks with hierarchical resource organization, cost optimization, and compliance guardrails.',
+    tags:['Terraform','Azure','AWS','Policy-as-Code','Networking'], link:'#', accent:'#0f2f4f',
+    bgPattern:`<rect x="30" y="40" width="100" height="140" rx="3" fill="none" stroke="rgba(15,47,79,0.4)" stroke-width="2"/><rect x="150" y="60" width="100" height="120" rx="3" fill="none" stroke="rgba(15,47,79,0.5)" stroke-width="2"/><line x1="80" y1="110" x2="150" y2="110" stroke="rgba(15,47,79,0.3)" stroke-width="1.5" stroke-dasharray="4,3"/><line x1="200" y1="150" x2="270" y2="150" stroke="rgba(15,47,79,0.3)" stroke-width="1.5" stroke-dasharray="4,3"/><circle cx="80" cy="70" r="3" fill="rgba(15,47,79,0.6)"/><circle cx="200" cy="80" r="3" fill="rgba(15,47,79,0.6)"/><circle cx="80" cy="150" r="3" fill="rgba(15,47,79,0.5)"/><circle cx="200" cy="160" r="3" fill="rgba(15,47,79,0.5)"/>`,
+  },
+  { id:'infra-devops', label:'DevOps Platform', title:'Cloud Infrastructure & DevOps', tagline:'End-to-end automation at scale.',
+    desc:'Complete DevOps platform spanning infrastructure automation, CI/CD pipelines, and observability. Combines Terraform for IaC, Azure DevOps/GitHub Actions for deployments, Kubernetes orchestration, and integrated monitoring with Prometheus, Grafana, and cloud-native observability stacks.',
+    tags:['DevOps','CI/CD','Infrastructure Automation','Kubernetes','Observability'], link:'#', accent:'#1e5a96',
+    bgPattern:`<circle cx="120" cy="100" r="6" fill="rgba(30,90,150,0.7)"/><circle cx="60" cy="60" r="4" fill="rgba(30,90,150,0.4)"/><circle cx="180" cy="70" r="4" fill="rgba(30,90,150,0.4)"/><circle cx="40" cy="150" r="3" fill="rgba(30,90,150,0.3)"/><circle cx="200" cy="160" r="3" fill="rgba(30,90,150,0.3)"/><circle cx="120" cy="190" r="3" fill="rgba(30,90,150,0.3)"/><path d="M120 100 L60 60" stroke="rgba(30,90,150,0.3)" stroke-width="2"/><path d="M120 100 L180 70" stroke="rgba(30,90,150,0.3)" stroke-width="2"/><path d="M120 100 L40 150" stroke="rgba(30,90,150,0.25)" stroke-width="1.5"/><path d="M120 100 L200 160" stroke="rgba(30,90,150,0.25)" stroke-width="1.5"/><path d="M120 100 L120 190" stroke="rgba(30,90,150,0.25)" stroke-width="1.5"/><circle cx="120" cy="100" r="30" fill="none" stroke="rgba(30,90,150,0.1)" stroke-width="1.5"/>`,
+  },
+  { id:'security-compliance', label:'Enterprise Security', title:'Security & Compliance Automation', tagline:'Zero-trust security posture.',
+    desc:'Automated security and compliance framework ensuring cloud infrastructure adheres to regulatory standards. Encompasses identity governance, network security policies, secrets management, and continuous compliance monitoring across Azure and AWS environments.',
+    tags:['Azure Security','AWS IAM','Policy Automation','Compliance','Zero-Trust'], link:'#', accent:'#1a6092',
+    bgPattern:`<rect x="50" y="50" width="60" height="60" rx="2" fill="none" stroke="rgba(26,96,146,0.5)" stroke-width="2"/><rect x="130" y="70" width="60" height="60" rx="2" fill="none" stroke="rgba(26,96,146,0.4)" stroke-width="2"/><circle cx="80" cy="80" r="15" fill="none" stroke="rgba(26,96,146,0.3)" stroke-width="1.5" stroke-dasharray="3,3"/><circle cx="160" cy="100" r="15" fill="none" stroke="rgba(26,96,146,0.3)" stroke-width="1.5" stroke-dasharray="3,3"/><line x1="40" y1="80" x2="50" y2="80" stroke="rgba(26,96,146,0.4)" stroke-width="1.5"/><line x1="110" y1="80" x2="130" y2="80" stroke="rgba(26,96,146,0.4)" stroke-width="1.5"/><line x1="190" y1="100" x2="210" y2="100" stroke="rgba(26,96,146,0.3)" stroke-width="1.5"/><path d="M80 40 L80 65" stroke="rgba(26,96,146,0.3)" stroke-width="1.5" stroke-dasharray="2,2"/><path d="M160 60 L160 85" stroke="rgba(26,96,146,0.3)" stroke-width="1.5" stroke-dasharray="2,2"/>`,
+  },
+  { id:'observability-stack', label:'Monitoring Platform', title:'Enterprise Observability Stack', tagline:'Unified visibility across clouds.',
+    desc:'Comprehensive observability platform integrating metrics, traces, and logs from multi-cloud infrastructure. Leverages Prometheus, Grafana, Loki, and cloud-native APM tools to provide real-time insights into application and infrastructure health with intelligent alerting and automated remediation.',
+    tags:['Prometheus','Grafana','Loki','OpenTelemetry','Cloud Monitoring'], link:'#', accent:'#1e5a96',
+    bgPattern:`<polyline points="20,160 60,100 100,140 140,80 180,120 220,60 260,100" stroke="rgba(30,90,150,0.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="20" cy="160" r="4" fill="rgba(30,90,150,0.7)"/><circle cx="60" cy="100" r="4" fill="rgba(30,90,150,0.6)"/><circle cx="100" cy="140" r="4" fill="rgba(30,90,150,0.6)"/><circle cx="140" cy="80" r="5" fill="rgba(30,90,150,0.7)"/><circle cx="180" cy="120" r="4" fill="rgba(30,90,150,0.6)"/><circle cx="220" cy="60" r="4" fill="rgba(30,90,150,0.5)"/><circle cx="260" cy="100" r="4" fill="rgba(30,90,150,0.6)"/><rect x="30" y="170" width="240" height="2" fill="rgba(30,90,150,0.15)"/><line x1="60" y1="160" x2="60" y2="170" stroke="rgba(30,90,150,0.3)" stroke-width="1"/><line x1="140" y1="160" x2="140" y2="170" stroke="rgba(30,90,150,0.3)" stroke-width="1"/><line x1="220" y1="160" x2="220" y2="170" stroke="rgba(30,90,150,0.3)" stroke-width="1"/>`,
   },
 ];
 ---
 
-<section id="projects" style="background: #ffffff; padding: 10rem 2rem;">
-  <div style="max-width: 1200px; margin: 0 auto;">
+<!-- ONOS: medium blue section for projects -->
+<section id="projects" style="background:#1a6092;padding:7rem 2.5rem;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;"></div>
 
-    <!-- Section header -->
-    <div class="gsap-reveal" style="text-align: center; margin-bottom: 6rem;">
-      <span class="section-label section-label-teal">Projects</span>
-      <h2 class="display-xl">
-        Crafted<br/>
-        <span class="gradient-blue">with care.</span>
-      </h2>
-      <p style="font-size: 1.1rem; color: #6e6e73; line-height: 1.7; margin-top: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto; font-weight: 450;">
-        A selection of projects I've built — some for clients, some for the community, some just for fun.
+  <div style="max-width:1200px;margin:0 auto;position:relative;">
+
+    <div class="gsap-reveal" style="margin-bottom:4rem;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:#ffffff;margin-bottom:0.5rem;">Crafted with care.</h2>
+      <div style="width:48px;height:3px;background:#1e5a96;border-radius:2px;margin-bottom:1.25rem;"></div>
+      <p style="font-size:0.95rem;color:rgba(255,255,255,0.55);line-height:1.75;max-width:520px;font-family:'Nunito Sans',sans-serif;">
+        A selection of things I've built — from personal finance tools to enterprise cloud infrastructure.
       </p>
     </div>
 
-    <!-- Projects -->
-    <div style="display: flex; flex-direction: column; gap: 3rem;">
+    <!-- ONOS team-style project cards: 3 column -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
       {projects.map((project, i) => (
-        <div
-          class={`project-card gsap-scale-in apple-card`}
-          id={`project-${project.id}`}
-          style={`overflow: visible; padding: 0;`}
-        >
-          <div style={`display: grid; grid-template-columns: ${i % 2 === 0 ? '1fr 1fr' : '1fr 1fr'}; min-height: 380px;`} class="project-inner">
+        <div class="project-card gsap-reveal" style="background:#ffffff;border-radius:4px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.15);transition:transform 0.3s ease,box-shadow 0.3s ease;">
+          <!-- Image/visual panel -->
+          <div style={`background:#f6f7fb;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:3px solid ${project.accent};padding:1.5rem;`}>
+            <svg viewBox="0 0 360 220" style="width:100%;max-width:320px;height:auto;" xmlns="http://www.w3.org/2000/svg">
+              <Fragment set:html={project.bgPattern} />
+            </svg>
+            <div style={`position:absolute;top:1rem;left:1rem;padding:0.2rem 0.65rem;border-radius:2px;background:${project.accent};color:#fff;font-family:'JetBrains Mono',monospace;font-size:0.58rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;`}>
+              {project.label}
+            </div>
+          </div>
 
-            <!-- Visual side -->
-            <div
-              style={`
-                background: ${project.gradient};
-                border-radius: ${i % 2 === 0 ? '24px 0 0 24px' : '0 24px 24px 0'};
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 4rem;
-                order: ${i % 2 === 0 ? 0 : 1};
-                position: relative;
-                overflow: hidden;
-              `}
-            >
-              <!-- Decorative circles -->
-              <div style={`position: absolute; width: 300px; height: 300px; border-radius: 50%; background: ${project.accent}08; top: -80px; right: -80px;`}></div>
-              <div style={`position: absolute; width: 200px; height: 200px; border-radius: 50%; background: ${project.accent}06; bottom: -60px; left: -60px;`}></div>
+          <!-- Content -->
+          <div style="padding:1.5rem;">
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.15rem;font-weight:800;color:#0d2b4e;margin-bottom:0.2rem;">{project.title}</h3>
+            <p style={`font-family:'Nunito Sans',sans-serif;font-size:0.85rem;font-weight:700;color:${project.accent};margin-bottom:0.875rem;`}>{project.tagline}</p>
+            <p style="font-family:'Nunito Sans',sans-serif;font-size:0.85rem;color:#4a5568;line-height:1.75;margin-bottom:1.25rem;">{project.desc}</p>
 
-              <!-- App icon style -->
-              <div style={`
-                position: relative;
-                width: 120px;
-                height: 120px;
-                border-radius: 28px;
-                background: ${project.accent};
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 20px 60px ${project.accent}40, 0 8px 24px ${project.accent}30;
-                color: white;
-              `} set:html={`<svg width="56" height="56" fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 24 24">${
-                project.id === 'wealthtrack'
-                  ? '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2"/><path d="M12 6v6l4 2"/>'
-                  : project.id === 'aks-platform'
-                  ? '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>'
-                  : '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'
-              }</svg>`} />
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:1.25rem;">
+              {project.tags.map(tag => (
+                <span style="background:#e8e4de;border-radius:2px;padding:0.18rem 0.6rem;font-size:0.7rem;font-weight:700;color:#0d2b4e;font-family:'Nunito Sans',sans-serif;">{tag}</span>
+              ))}
             </div>
 
-            <!-- Content side -->
-            <div style={`
-              padding: 3rem 3.5rem;
-              display: flex;
-              flex-direction: column;
-              justify-content: center;
-              order: ${i % 2 === 0 ? 1 : 0};
-            `}>
-              <div style={`
-                display: inline-block;
-                padding: 0.3rem 0.875rem;
-                border-radius: 100px;
-                background: ${project.accent}12;
-                color: ${project.accent};
-                font-size: 0.75rem;
-                font-weight: 700;
-                letter-spacing: 0.05em;
-                text-transform: uppercase;
-                margin-bottom: 1.25rem;
-                width: fit-content;
-              `}>
-                {project.label}
-              </div>
-
-              <h3 class="display-md" style="margin-bottom: 0.5rem; letter-spacing: -0.02em;">
-                {project.title}
-              </h3>
-              <p style={`font-size: 1.1rem; font-weight: 600; color: ${project.accent}; margin-bottom: 1.25rem;`}>
-                {project.tagline}
-              </p>
-              <p style="font-size: 0.95rem; color: #6e6e73; line-height: 1.75; margin-bottom: 2rem;">
-                {project.desc}
-              </p>
-
-              <!-- Tech tags -->
-              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;">
-                {project.tags.map(tag => (
-                  <span style="background: #f5f5f7; border-radius: 100px; padding: 0.3rem 0.875rem; font-size: 0.8rem; font-weight: 600; color: #1d1d1f; border: 1px solid rgba(0,0,0,0.08);">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <a
-                href={project.link}
-                style={`
-                  display: inline-flex;
-                  align-items: center;
-                  gap: 0.5rem;
-                  color: ${project.accent};
-                  font-weight: 700;
-                  font-size: 0.95rem;
-                  text-decoration: none;
-                  transition: gap 0.2s ease;
-                `}
-                class="project-link"
-              >
-                View project
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a>
-            </div>
+            <a href={project.link} class="btn-primary" style="font-size:0.8rem;padding:0.65rem 1.4rem;" target={project.link!=='#'?'_blank':undefined} rel="noopener noreferrer">
+              {project.link!=='#'?'Visit project':'View project'}
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
           </div>
         </div>
       ))}
@@ -180,45 +85,15 @@ const projects = [
 </section>
 
 <style>
-  .project-link:hover {
-    gap: 1rem !important;
-  }
-  @media (max-width: 768px) {
-    .project-inner {
-      grid-template-columns: 1fr !important;
-    }
-    .project-inner > div:first-child {
-      border-radius: 24px 24px 0 0 !important;
-      order: 0 !important;
-      min-height: 200px;
-    }
-    .project-inner > div:last-child {
-      border-radius: 0 0 24px 24px !important;
-      order: 1 !important;
-      padding: 2rem !important;
-    }
-  }
+  .project-card:hover { transform:translateY(-6px); box-shadow:0 12px 32px rgba(0,0,0,0.2) !important; }
+  @media (max-width:900px) { #projects > div > div:last-child { grid-template-columns:repeat(2,1fr) !important; } }
+  @media (max-width:600px) { #projects > div > div:last-child { grid-template-columns:1fr !important; } }
 </style>
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    gsap.to('#projects .gsap-reveal', {
-      opacity: 1, y: 0, duration: 1, ease: 'power3.out',
-      scrollTrigger: { trigger: '#projects', start: 'top 80%', once: true }
-    });
-
-    gsap.utils.toArray('.project-card').forEach((card, i) => {
-      gsap.to(card, {
-        opacity: 1,
-        scale: 1,
-        duration: 1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          once: true
-        }
-      });
+    gsap.utils.toArray('#projects .gsap-reveal').forEach((el,i) => {
+      gsap.to(el, { opacity:1,y:0,duration:0.9,delay:i*0.1,ease:'power3.out', scrollTrigger:{trigger:el,start:'top 85%',once:true} });
     });
   });
 </script>

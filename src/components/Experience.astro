@@ -1,162 +1,72 @@
 ---
 const experiences = [
-  {
-    company: 'Transport for London (TfL)',
-    role: 'Senior Cloud Engineer',
-    period: 'Dec 2022 — Present',
-    duration: '3+ years',
-    tags: ['Azure', 'AKS', 'Terraform', 'Azure DevOps', 'IaaS', 'CI/CD'],
-    color: '#e32219',
-    desc: 'Leading cloud infrastructure design and delivery for one of the world\'s busiest transport networks. Architecting Azure-based IaaS/PaaS platforms, building DevOps pipelines, and driving automation across infrastructure engineering teams serving millions of Londoners daily.',
-    highlights: [
-      'Azure infrastructure architecture & governance',
-      'Kubernetes (AKS) platform management',
-      'Azure DevOps CI/CD pipeline automation',
-    ]
-  },
-  {
-    company: 'KPMG Global Services (KGS)',
-    role: 'Consultant — Azure Cloud & DevOps Engineer',
-    period: 'Jan 2022 — Dec 2022',
-    duration: '1 year',
-    tags: ['Azure IaaS', 'CI/CD', 'Terraform', 'Docker', 'Jenkins'],
-    color: '#00338d',
-    desc: 'Delivered Azure cloud and DevOps consulting engagements for KPMG\'s global services division. Designed and implemented IaaS/PaaS solutions, automated infrastructure provisioning with Terraform, and built CI/CD pipelines with Jenkins and Azure DevOps.',
-    highlights: [
-      'Azure IaaS/PaaS solution design',
-      'CI/CD implementation with Jenkins & Azure DevOps',
-      'Infrastructure as Code with Terraform',
-    ]
-  },
-  {
-    company: 'Tata Consultancy Services',
-    role: 'System Engineer',
-    period: 'Jul 2019 — Jan 2022',
-    duration: '2.5 years',
-    tags: ['Azure', 'Kubernetes', 'Docker', 'Helm', 'Ansible'],
-    color: '#2c5fad',
-    desc: 'Azure Cloud and DevOps Engineer within TCS, working on enterprise cloud workloads for global clients. Managed Kubernetes clusters, container deployments with Docker and Helm, configuration management with Ansible, and Azure infrastructure provisioning.',
-    highlights: [
-      'Kubernetes, Docker & Helm container management',
-      'Azure VM, storage & networking automation',
-      'Monitoring with Prometheus, Grafana & New Relic',
-    ]
-  },
-  {
-    company: 'Tata Consultancy Services',
-    role: 'Assistant System Engineer',
-    period: 'Jul 2017 — Jun 2019',
-    duration: '2 years',
-    tags: ['Azure', 'VMs', 'Virtualisation', 'Git', 'Scripting'],
-    color: '#2c5fad',
-    desc: 'Started career as an Azure Cloud Engineer — managing virtual machines, storage accounts, Azure networking (VNets), and Windows Virtual Desktop (WVD) environments. Built foundational skills in cloud infrastructure, scripting automation, and DevOps tooling.',
-    highlights: [
-      'Azure VM & VNet provisioning',
-      'Windows Virtual Desktop (WVD) management',
-      'Git version control & shell scripting',
-    ]
-  },
+  { company:'Transport for London (TfL)', role:'Senior Cloud Engineer', period:'Dec 2022 — Present', tags:['Azure','AKS','Terraform','Azure DevOps','IaaS','CI/CD'], color:'#e8192c',
+    desc:"Leading cloud infrastructure design and delivery for one of the world's busiest transport networks. Architecting Azure-based IaaS/PaaS platforms, building DevOps pipelines, and driving automation across infrastructure engineering teams serving millions of Londoners daily.",
+    highlights:['Azure infrastructure architecture & governance for city-scale systems','Kubernetes (AKS) platform management and scaling','Azure DevOps CI/CD pipeline automation & release management'] },
+  { company:'KPMG Global Services (KGS)', role:'Consultant — Azure Cloud & DevOps', period:'Jan 2022 — Dec 2022', tags:['Azure IaaS','CI/CD','Terraform','Docker','Jenkins'], color:'#00338d',
+    desc:"Delivered Azure cloud and DevOps consulting engagements for KPMG's global services division. Designed and implemented IaaS/PaaS solutions, automated infrastructure provisioning with Terraform, and built CI/CD pipelines with Jenkins and Azure DevOps.",
+    highlights:['Azure IaaS/PaaS solution design and implementation','CI/CD automation with Jenkins & Azure DevOps','Infrastructure as Code delivery with Terraform'] },
+  { company:'Tata Consultancy Services', role:'System Engineer', period:'Jul 2019 — Jan 2022', tags:['Azure','Kubernetes','Docker','Helm','Ansible'], color:'#2c5fad',
+    desc:'Azure Cloud and DevOps Engineer within TCS, working on enterprise cloud workloads for global clients. Managed Kubernetes clusters, container deployments with Docker and Helm, configuration management with Ansible, and Azure infrastructure provisioning.',
+    highlights:['Kubernetes, Docker & Helm container orchestration','Azure VM, storage & networking automation','Observability with Prometheus, Grafana & New Relic'] },
+  { company:'Tata Consultancy Services', role:'Assistant System Engineer', period:'Jul 2017 — Jun 2019', tags:['Azure','VMs','WVD','Git','Scripting'], color:'#2c5fad',
+    desc:'Started career as an Azure Cloud Engineer — managing virtual machines, storage accounts, Azure networking (VNets), and Windows Virtual Desktop (WVD) environments. Built foundational skills in cloud infrastructure, scripting automation, and DevOps tooling.',
+    highlights:['Azure VM & VNet provisioning and management','Windows Virtual Desktop (WVD) platform delivery','Git version control & shell scripting automation'] },
 ];
 ---
 
-<section id="experience" style="background: #f4f0e6; padding: 10rem 2rem;">
+<!-- ONOS: warm-grey section -->
+<section id="experience" style="background:#e8e4de;padding:7rem 2.5rem;position:relative;overflow:hidden;">
+  <div style="max-width:1040px;margin:0 auto;position:relative;z-index:1;">
 
-  <div style="max-width: 1000px; margin: 0 auto;">
-
-    <!-- Section header -->
-    <div class="gsap-reveal" style="margin-bottom: 5rem;">
-      <span class="section-label section-label-purple">Experience</span>
-      <h2 class="display-xl">
-        Where I've<br/>
-        <span class="gradient-blue">built things.</span>
-      </h2>
-      <p style="font-size: 1.05rem; color: #6e6e73; line-height: 1.7; margin-top: 1.25rem; max-width: 560px; font-weight: 450;">
-        8+ years across public sector, global consulting and enterprise product delivery — from Chennai to London.
+    <div class="gsap-reveal" style="margin-bottom:4rem;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:#1e5a96;margin-bottom:0.5rem;">Where I've built things.</h2>
+      <div style="width:48px;height:3px;background:#1e5a96;border-radius:2px;margin-bottom:1.25rem;"></div>
+      <p style="font-size:0.95rem;color:#4a5568;line-height:1.75;max-width:520px;font-family:'Nunito Sans',sans-serif;">
+        8+ years across public sector, global consulting and enterprise delivery — building at scale across multiple continents.
       </p>
     </div>
 
     <!-- Timeline -->
-    <div style="position: relative;">
+    <div style="position:relative;">
+      <div style="position:absolute;left:0;top:8px;bottom:0;width:3px;background:linear-gradient(to bottom,#e8192c,#00338d,#2c5fad,rgba(44,95,173,0.15));margin-left:1px;border-radius:2px;"></div>
 
-      <!-- Vertical line -->
-      <div style="
-        position: absolute;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        background: linear-gradient(to bottom, #e32219, #00338d, #2c5fad, #94a3b8);
-        border-radius: 2px;
-        margin-left: 1px;
-      "></div>
-
-      <div style="display: flex; flex-direction: column; gap: 3rem; padding-left: 3rem;">
+      <div style="display:flex;flex-direction:column;gap:2rem;padding-left:3.5rem;">
         {experiences.map((exp, i) => (
-          <div class="experience-item gsap-reveal-left" data-index={i} style="position: relative;">
-
-            <!-- Timeline dot -->
-            <div style={`
-              position: absolute;
-              left: -3.5rem;
-              top: 1.5rem;
-              width: 16px;
-              height: 16px;
-              border-radius: 50%;
-              background: ${exp.color};
-              box-shadow: 0 0 0 4px white, 0 0 0 6px ${exp.color}40;
-              z-index: 1;
-            `}></div>
+          <div class="experience-item gsap-reveal-left" data-index={i} style="position:relative;">
+            <!-- Dot -->
+            <div style={`position:absolute;left:-4.1rem;top:1.75rem;width:16px;height:16px;border-radius:50%;background:${exp.color};box-shadow:0 0 0 3px #e8e4de,0 0 0 5px ${exp.color}50;z-index:1;`}></div>
 
             <!-- Card -->
-            <div class="apple-card" style="padding: 2.5rem;">
-              <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem;">
-
-                <!-- Left: company + role -->
-                <div>
-                  <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6e6e73; margin-bottom: 0.25rem;">
-                    {exp.company}
+            <div style="background:#ffffff;border-radius:4px;border-left:4px solid transparent;box-shadow:0 2px 12px rgba(0,0,0,0.07),0 8px 32px rgba(0,0,0,0.05);padding:2rem;transition:box-shadow 0.3s ease,transform 0.3s ease;" class="exp-card"
+              style={`border-left-color:${exp.color};`}>
+              <div style={`border-left:4px solid ${exp.color};padding-left:1.25rem;`}>
+                <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;">
+                  <div>
+                    <div style={`font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:500;text-transform:uppercase;letter-spacing:0.07em;color:${exp.color};margin-bottom:0.3rem;`}>{exp.company}</div>
+                    <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.2rem;font-weight:800;color:#0d2b4e;letter-spacing:-0.01em;">{exp.role}</h3>
                   </div>
-                  <h3 style="font-size: 1.35rem; font-weight: 700; color: #1d1d1f; letter-spacing: -0.02em;">
-                    {exp.role}
-                  </h3>
+                  <div style={`padding:0.35rem 1rem;border-radius:2px;background:${exp.color}12;border:1px solid ${exp.color}25;color:${exp.color};font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:500;white-space:nowrap;flex-shrink:0;`}>
+                    {exp.period}
+                  </div>
                 </div>
 
-                <!-- Right: period badge -->
-                <div style={`
-                  padding: 0.4rem 1.25rem;
-                  border-radius: 100px;
-                  background: ${exp.color}12;
-                  color: ${exp.color};
-                  font-size: 0.85rem;
-                  font-weight: 600;
-                  white-space: nowrap;
-                `}>
-                  {exp.period}
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem;">
+                  {exp.tags.map(tag => (
+                    <span style="background:#e8e4de;border-radius:2px;padding:0.2rem 0.7rem;font-size:0.75rem;font-weight:700;color:#0d2b4e;font-family:'Nunito Sans',sans-serif;">{tag}</span>
+                  ))}
                 </div>
-              </div>
 
-              <!-- Tags -->
-              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
-                {exp.tags.map(tag => (
-                  <span style="background: #f5f5f7; border: 1px solid rgba(0,0,0,0.08); border-radius: 100px; padding: 0.25rem 0.875rem; font-size: 0.8rem; font-weight: 600; color: #1d1d1f;">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+                <p style="color:#4a5568;line-height:1.8;font-size:0.9rem;margin-bottom:1rem;font-family:'Nunito Sans',sans-serif;">{exp.desc}</p>
 
-              <!-- Description -->
-              <p style="color: #6e6e73; line-height: 1.75; font-size: 0.95rem; margin-bottom: 1.5rem;">
-                {exp.desc}
-              </p>
-
-              <!-- Highlights -->
-              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                {exp.highlights.map(h => (
-                  <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.88rem; color: #1d1d1f; font-weight: 500;">
-                    <div style={`width: 6px; height: 6px; border-radius: 50%; background: ${exp.color}; flex-shrink: 0;`}></div>
-                    {h}
-                  </div>
-                ))}
+                <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                  {exp.highlights.map(h => (
+                    <div style="display:flex;align-items:flex-start;gap:0.625rem;font-size:0.85rem;color:#1e5a96;font-weight:700;font-family:'Nunito Sans',sans-serif;">
+                      <svg style="flex-shrink:0;margin-top:3px;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                      {h}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -164,29 +74,23 @@ const experiences = [
       </div>
     </div>
 
-    <!-- Certifications strip -->
-    <div class="gsap-reveal" style="margin-top: 5rem;">
-      <h3 style="font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6e6e73; margin-bottom: 1.5rem;">
-        Microsoft Certifications
-      </h3>
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+    <!-- Certifications -->
+    <div class="gsap-reveal" style="margin-top:4rem;">
+      <h3 style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:500;text-transform:uppercase;letter-spacing:0.12em;color:#6b7a8d;margin-bottom:1.5rem;">Microsoft Certifications</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
         {[
-          { name: 'DevOps Engineer Expert', code: 'AZ-400', issued: 'Jul 2022', color: '#005ce6' },
-          { name: 'Azure Administrator Associate', code: 'AZ-104', issued: 'Feb 2020', color: '#7c3aed' },
-          { name: 'Azure Fundamentals', code: 'AZ-900', issued: 'Feb 2021', color: '#00c985' },
+          {name:'DevOps Engineer Expert',code:'AZ-400',issued:'Jul 2022',color:'#1e5a96'},
+          {name:'Azure Administrator Associate',code:'AZ-104',issued:'Feb 2020',color:'#1a6092'},
+          {name:'Azure Fundamentals',code:'AZ-900',issued:'Feb 2021',color:'#1e5a96'},
         ].map(cert => (
-          <div style="background: white; border-radius: 16px; padding: 1.25rem; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 2px 12px rgba(0,0,0,0.04); display: flex; align-items: flex-start; gap: 0.875rem;">
-            <div style={`
-              width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-              background: linear-gradient(135deg, ${cert.color}20, ${cert.color}10);
-              border: 1px solid ${cert.color}25;
-              display: flex; align-items: center; justify-content: center;
-              font-size: 1.1rem;
-            `}>🏅</div>
+          <div style="background:#ffffff;border-radius:4px;padding:1.25rem 1.5rem;border-top:3px solid;border-top-color:"+cert.color+";box-shadow:0 2px 12px rgba(0,0,0,0.06);display:flex;align-items:flex-start;gap:0.875rem;transition:transform 0.3s ease,box-shadow 0.3s ease;" class="cert-card">
+            <div style={`width:38px;height:38px;border-radius:3px;flex-shrink:0;background:${cert.color}12;border:1px solid ${cert.color}25;display:flex;align-items:center;justify-content:center;`}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={cert.color} stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+            </div>
             <div>
-              <div style={`font-size: 0.68rem; font-weight: 800; color: ${cert.color}; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem;`}>{cert.code}</div>
-              <div style="font-size: 0.85rem; font-weight: 700; color: #1d1d1f; line-height: 1.3;">{cert.name}</div>
-              <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 0.2rem;">Issued {cert.issued}</div>
+              <div style={`font-family:'JetBrains Mono',monospace;font-size:0.63rem;font-weight:500;color:${cert.color};letter-spacing:0.06em;margin-bottom:0.2rem;`}>{cert.code}</div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:0.85rem;font-weight:700;color:#0d2b4e;line-height:1.3;">{cert.name}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:#9ba8c0;margin-top:0.2rem;">Issued {cert.issued}</div>
             </div>
           </div>
         ))}
@@ -196,56 +100,17 @@ const experiences = [
 </section>
 
 <style>
-  /* Certifications grid — collapse to 1 col on tablet */
-  @media (max-width: 860px) {
-    #experience > div > div:last-child > div:last-child {
-      grid-template-columns: repeat(2, 1fr) !important;
-    }
-  }
-
-  @media (max-width: 640px) {
-    /* Single column for certs */
-    #experience > div > div:last-child > div:last-child {
-      grid-template-columns: 1fr !important;
-    }
-
-    /* Reduce timeline left indent on small screens */
-    #experience .experience-item {
-      padding-left: 2rem !important;
-    }
-
-    /* Shift timeline dots for smaller indent */
-    #experience .experience-item > div:first-child {
-      left: -2.5rem !important;
-    }
-
-    /* Experience card period badge wraps */
-    #experience .apple-card > div:first-child {
-      flex-direction: column !important;
-      align-items: flex-start !important;
-      gap: 0.5rem !important;
-    }
-  }
-
-  @media (max-width: 480px) {
-    #experience > div > div:nth-child(2) {
-      padding-left: 1.5rem !important;
-    }
-  }
+  .exp-card:hover { box-shadow:0 8px 24px rgba(13,43,78,0.12),0 24px 64px rgba(0,0,0,0.07) !important; transform:translateY(-2px); }
+  .cert-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(13,43,78,0.1) !important; }
+  @media (max-width:860px) { #experience > div > div:last-child > div:last-child { grid-template-columns:repeat(2,1fr) !important; } }
+  @media (max-width:640px) { #experience > div > div:last-child > div:last-child { grid-template-columns:1fr !important; } }
 </style>
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
-    gsap.to('#experience .gsap-reveal', {
-      opacity: 1, y: 0, duration: 1, ease: 'power3.out',
-      scrollTrigger: { trigger: '#experience', start: 'top 80%', once: true }
-    });
-
-    gsap.utils.toArray('.experience-item').forEach((item, i) => {
-      gsap.to(item, {
-        opacity: 1, x: 0, duration: 1, delay: i * 0.12, ease: 'power3.out',
-        scrollTrigger: { trigger: item, start: 'top 85%', once: true }
-      });
+    gsap.to('#experience .gsap-reveal', { opacity:1,y:0,duration:1,ease:'power3.out', scrollTrigger:{trigger:'#experience',start:'top 80%',once:true} });
+    gsap.utils.toArray('.experience-item').forEach((item,i) => {
+      gsap.to(item, { opacity:1,x:0,duration:1,delay:i*0.1,ease:'power3.out', scrollTrigger:{trigger:item,start:'top 85%',once:true} });
     });
   });
 </script>
