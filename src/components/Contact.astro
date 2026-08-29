@@ -26,9 +26,9 @@ const socials = [
 
     <!-- Email pill -->
     <div class="gsap-reveal" style="margin-bottom:3rem;display:flex;justify-content:center;">
-      <div style="display:inline-flex;align-items:stretch;background:#e6f2f9;border:1.5px solid rgba(30,90,150,0.2);border-radius:3px;overflow:hidden;box-shadow:0 4px 24px rgba(30,90,150,0.1);" class="email-pill-wrap">
-        <div style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 1.5rem 0.9rem 1.75rem;color:#0d2b4e;font-family:'Nunito Sans',sans-serif;font-size:0.95rem;font-weight:700;">
-          <svg width="16" height="16" fill="none" stroke="#1e5a96" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <div class="email-pill-wrap" style="display:inline-flex;align-items:stretch;background:#e6f2f9;border:1.5px solid rgba(30,90,150,0.2);border-radius:3px;overflow:hidden;box-shadow:0 4px 24px rgba(30,90,150,0.1);max-width:100%;">
+        <div class="email-pill-text" style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 1.5rem 0.9rem 1.75rem;color:#0d2b4e;font-family:'Nunito Sans',sans-serif;font-size:0.95rem;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          <svg width="16" height="16" fill="none" stroke="#1e5a96" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           me@chaztech.co.uk
         </div>
         <div style="width:1px;background:rgba(30,90,150,0.15);flex-shrink:0;margin:0.65rem 0;"></div>
@@ -56,9 +56,9 @@ const socials = [
     </div>
 
     <!-- Info strip -->
-    <div class="gsap-reveal" style="display:inline-flex;align-items:center;gap:1.5rem;background:#ffffff;border:1px solid rgba(13,43,78,0.1);border-radius:3px;padding:1.25rem 2rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+    <div class="gsap-reveal" style="display:inline-flex;align-items:center;gap:1.5rem;background:#ffffff;border:1px solid rgba(13,43,78,0.1);border-radius:3px;padding:1.25rem 2rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);max-width:100%;">
       <div style="display:flex;align-items:center;gap:0.6rem;">
-        <svg width="14" height="14" fill="none" stroke="#6b7a8d" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <svg width="14" height="14" fill="none" stroke="#6b7a8d" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <span style="font-family:'Nunito Sans',sans-serif;font-size:0.85rem;color:#6b7a8d;">London, United Kingdom</span>
       </div>
     </div>
@@ -70,6 +70,10 @@ const socials = [
   .email-pill-wrap:hover { border-color:rgba(30,90,150,0.4) !important; box-shadow:0 8px 32px rgba(30,90,150,0.2) !important; background:#d4e8f5 !important; }
   #copy-email-btn:hover { color:#1e5a96 !important; }
   .onos-social:hover { background:#1e5a96 !important; color:white !important; border-color:#1e5a96 !important; transform:translateY(-2px); box-shadow:0 4px 16px rgba(30,90,150,0.35) !important; }
+  @media (max-width:480px) {
+    .email-pill-text { font-size:0.82rem !important; padding:0.8rem 1rem 0.8rem 1.25rem !important; }
+    #copy-email-btn { padding:0.8rem 1rem !important; }
+  }
 </style>
 
 <script is:inline>

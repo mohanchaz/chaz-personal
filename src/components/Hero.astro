@@ -174,7 +174,7 @@
 
 <!-- Light theme features strip -->
 <div style="background:#e6f2f9;padding:3rem 2.5rem;border-top:1px solid #d4e8f5;">
-  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;">
+  <div id="hero-features" style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;">
     {[
       {title:'Azure Expert',desc:'Enterprise-grade IaaS/PaaS architecture, landing zones, and cloud governance at scale.'},
       {title:'DevOps Leader',desc:'End-to-end CI/CD pipelines, GitOps, and release automation with Azure DevOps and Jenkins.'},
@@ -225,6 +225,11 @@
     #hero-inner { padding: 7rem 1.5rem 3rem !important; }
     #hero-ctas { flex-direction: column !important; }
     #hero-ctas a { justify-content: center !important; width: 100%; }
+    #hero-features { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+    #hero-strip { gap: 0.75rem 1.5rem !important; }
+  }
+  @media (max-width: 900px) {
+    #hero-features { grid-template-columns: repeat(2,1fr) !important; }
   }
 </style>
 
